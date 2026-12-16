@@ -88,32 +88,40 @@
   .nav-item.active svg{opacity:1;}
   .nav-badge{margin-left:auto;font-size:9.5px;font-weight:600;background:rgba(255,255,255,0.08);color:var(--text-secondary);padding:1px 6px;border-radius:999px;letter-spacing:0.3px;}
 
+  /* ---------- Account menu (bottom-left: organizations, settings, profile, logout) ---------- */
   .sidebar-footer{
-    padding:12px 14px;border-top:1px solid var(--border);
-    display:flex;align-items:center;gap:8px;
-    flex:0 0 auto;
+    padding:10px;border-top:1px solid var(--border);
+    position:relative;flex:0 0 auto;
   }
   .avatar-chip{
-    width:26px;height:26px;border-radius:7px;background:var(--grad);
+    width:26px;height:26px;border-radius:7px;background:var(--grad);flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1a0a1f;
   }
-  .footer-icons{margin-left:auto;display:flex;gap:4px;}
-  .footer-icon-btn{width:28px;height:28px;border-radius:6px;border:none;background:none;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;}
-  .footer-icon-btn:hover{background:rgba(255,255,255,0.05);color:var(--text-secondary);}
-
-  /* ---------- Organization switcher (slim combo row) ---------- */
-  .org-switch-wrap{position:relative;padding:0 16px 10px;margin-top:-2px;border-bottom:1px solid var(--border);}
-  .org-switch-btn{
-    width:100%;display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:7px;
+  .account-btn{
+    width:100%;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;
     background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;
   }
-  .org-switch-btn:hover{background:rgba(255,255,255,0.04);}
-  .org-switch-bubble{
-    width:16px;height:16px;border-radius:4px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    font-size:9px;font-weight:700;color:#1a0a1f;
+  .account-btn:hover{background:rgba(255,255,255,0.05);}
+  .account-btn-text{flex:1;min-width:0;}
+  .account-btn-name{font-size:13px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .account-btn-email{font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .account-btn-chevron{flex:0 0 auto;color:var(--text-muted);}
+
+  .account-popover{
+    position:absolute;left:10px;right:10px;bottom:calc(100% + 6px);z-index:50;
+    background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;
+    padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:none;
+    max-height:min(460px,70vh);overflow-y:auto;
   }
-  .org-switch-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .org-switch-arrow{flex:0 0 auto;color:var(--text-muted);width:11px;height:11px;}
+  .account-popover.open{display:block;}
+  .account-menu-item{
+    width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;
+    border:none;background:none;color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;
+  }
+  .account-menu-item svg{flex:0 0 auto;opacity:0.85;}
+  .account-menu-item:hover{background:rgba(255,255,255,0.05);color:var(--text-primary);}
+  .account-menu-item.danger{color:#f87171;}
+  .account-menu-item.danger:hover{background:rgba(248,113,113,0.08);color:#f87171;}
 
   /* ---------- Workspace switcher ---------- */
   .ws-switch-wrap{position:relative;padding:10px 12px 10px;}
@@ -577,23 +585,6 @@
     </button>
   </div>
 
-  <div class="org-switch-wrap">
-    <button class="org-switch-btn" id="org-switch-btn">
-      <div class="org-switch-bubble" id="org-switch-bubble">S</div>
-      <div class="org-switch-name" id="org-switch-name">Shiprocket</div>
-      <svg class="org-switch-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-    <div class="ws-popover" id="org-popover">
-      <div class="ws-popover-label">Organizations</div>
-      <div id="org-popover-list"></div>
-      <div class="ws-popover-divider"></div>
-      <button class="ws-popover-create" id="org-create-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Create organization
-      </button>
-    </div>
-  </div>
-
   <div class="ws-switch-wrap">
     <button class="ws-switch-btn" id="ws-switch-btn">
       <div class="ws-switch-bubble" id="ws-switch-bubble">N</div>
@@ -701,10 +692,44 @@
   </nav>
 
   <div class="sidebar-footer">
-    <div class="avatar-chip" id="my-avatar">MG</div>
-    <div class="footer-icons">
-      <button class="footer-icon-btn" title="Help"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
-      <button class="footer-icon-btn" title="Log out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+    <button class="account-btn" id="account-btn">
+      <div class="avatar-chip" id="my-avatar">S</div>
+      <div class="account-btn-text">
+        <div class="account-btn-name" id="account-btn-org-name">Shiprocket</div>
+        <div class="account-btn-email" id="account-btn-org-meta">4 members</div>
+      </div>
+      <svg class="account-btn-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <div class="account-popover" id="account-popover">
+      <div class="ws-popover-label">Organizations</div>
+      <div id="account-org-list"></div>
+      <div class="ws-popover-divider"></div>
+      <button class="ws-popover-create" id="account-create-org-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Create organization
+      </button>
+      <div class="ws-popover-divider"></div>
+      <button class="account-menu-item" id="account-settings-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+      <button class="account-menu-item" id="account-profile-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </button>
+      <button class="account-menu-item" id="account-plans-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        View all plans
+      </button>
+      <button class="account-menu-item" id="account-faqs-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQs
+      </button>
+      <div class="ws-popover-divider"></div>
+      <button class="account-menu-item danger" id="account-logout-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log out
+      </button>
     </div>
   </div>
 </aside>
@@ -1446,6 +1471,15 @@
   function can(key){ return !!(PERMS[viewingAsRole] && PERMS[viewingAsRole][key]); }
   function canOrg(){ return viewingAsOrgRole === 'Owner'; }
 
+  function getSelfOrgMember(org){
+    var realSelf = org.members.find(function(m){ return m.isSelf; });
+    var selfName = realSelf ? realSelf.name : null;
+    var candidates = org.members.filter(function(m){
+      return m.isSelf || (selfName && m.name === selfName);
+    });
+    return candidates.find(function(m){ return m.role === viewingAsOrgRole; }) || realSelf;
+  }
+
   function applyNavGating(){
     document.querySelectorAll('[data-perm]').forEach(function(el){
       var perm = el.getAttribute('data-perm');
@@ -1997,13 +2031,15 @@
 
   // ---- organization switcher ----
   function renderOrgSwitcher(){
-    var org = getActiveOrg();
-    document.getElementById('org-switch-name').textContent = org.name;
-    var bubble = document.getElementById('org-switch-bubble');
-    bubble.textContent = org.name.charAt(0).toUpperCase();
-    bubble.style.background = org.color;
+    var activeOrg = getActiveOrg();
+    document.getElementById('account-btn-org-name').textContent = activeOrg.name;
+    document.getElementById('account-btn-org-meta').textContent =
+      activeOrg.members.length + ' member' + (activeOrg.members.length === 1 ? '' : 's');
+    var avatar = document.getElementById('my-avatar');
+    avatar.textContent = activeOrg.name.charAt(0).toUpperCase();
+    avatar.style.background = activeOrg.color;
 
-    document.getElementById('org-popover-list').innerHTML = appState.organizations.map(function(o){
+    document.getElementById('account-org-list').innerHTML = appState.organizations.map(function(o){
       var active = o.id === appState.activeOrgId;
       return '<div class="ws-pop-row'+(active?' active':'')+'" data-switch-org="'+o.id+'">'+
         '<div class="ws-pop-bubble" style="background:'+o.color+'">'+esc(o.name.charAt(0).toUpperCase())+'</div>'+
@@ -2017,7 +2053,7 @@
   }
 
   function openOrgSettings(id){
-    document.getElementById('org-popover').classList.remove('open');
+    document.getElementById('account-popover').classList.remove('open');
     if(id !== appState.activeOrgId){
       appState.activeOrgId = id;
       var org = getActiveOrg();
@@ -2033,7 +2069,7 @@
   }
 
   function switchOrg(id){
-    document.getElementById('org-popover').classList.remove('open');
+    document.getElementById('account-popover').classList.remove('open');
     if(id === appState.activeOrgId) return;
     appState.activeOrgId = id;
     var org = getActiveOrg();
@@ -2047,18 +2083,18 @@
     showToast('Switched to ' + org.name + '.');
   }
 
-  document.getElementById('org-switch-btn').addEventListener('click', function(e){
+  document.getElementById('account-btn').addEventListener('click', function(e){
     e.stopPropagation();
-    document.getElementById('org-popover').classList.toggle('open');
+    document.getElementById('account-popover').classList.toggle('open');
   });
   document.addEventListener('click', function(e){
-    var pop = document.getElementById('org-popover');
-    var btn = document.getElementById('org-switch-btn');
+    var pop = document.getElementById('account-popover');
+    var btn = document.getElementById('account-btn');
     if(pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)){
       pop.classList.remove('open');
     }
   });
-  document.getElementById('org-popover-list').addEventListener('click', function(e){
+  document.getElementById('account-org-list').addEventListener('click', function(e){
     var gear = e.target.closest('[data-org-row-settings]');
     if(gear){
       e.stopPropagation();
@@ -2069,6 +2105,27 @@
     if(row) switchOrg(row.getAttribute('data-switch-org'));
   });
 
+  document.getElementById('account-settings-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
+    showToast('Account settings coming soon.');
+  });
+  document.getElementById('account-profile-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
+    showToast('Profile coming soon.');
+  });
+  document.getElementById('account-plans-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
+    showToast('Plan comparison coming soon.');
+  });
+  document.getElementById('account-faqs-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
+    showToast('FAQs coming soon.');
+  });
+  document.getElementById('account-logout-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
+    showToast('Logged out (demo only).');
+  });
+
   // ---- create organization ----
   function resetCreateOrgModal(){
     document.getElementById('create-org-name').value = '';
@@ -2076,8 +2133,8 @@
     document.getElementById('create-org-form').style.display = '';
     document.getElementById('create-org-loading').style.display = 'none';
   }
-  document.getElementById('org-create-btn').addEventListener('click', function(){
-    document.getElementById('org-popover').classList.remove('open');
+  document.getElementById('account-create-org-btn').addEventListener('click', function(){
+    document.getElementById('account-popover').classList.remove('open');
     resetCreateOrgModal();
     document.getElementById('create-org-modal').classList.add('open');
     document.getElementById('create-org-name').focus();
@@ -2151,10 +2208,12 @@
     if(billingBtn) billingBtn.addEventListener('click', function(){ if(manage) showToast('Billing management is coming soon.'); });
 
     document.getElementById('org-members-count').textContent = '(' + org.members.length + ')';
+    var selfMember = getSelfOrgMember(org);
     var sortedOrgMembers = org.members.slice().sort(function(a,b){ return (a.role==='Owner'?0:1) - (b.role==='Owner'?0:1); });
     document.getElementById('org-members-tbody').innerHTML = sortedOrgMembers.map(function(m){
+      var isPreviewedSelf = selfMember && m.id === selfMember.id;
       var actionCell = '';
-      if(m.isSelf){
+      if(isPreviewedSelf){
         actionCell = '<button class="btn-text" data-org-leave="'+m.id+'">Leave organization</button>';
       } else if(m.role !== 'Owner' && manage){
         actionCell =
@@ -2164,7 +2223,7 @@
       return '<tr>'+
         '<td><div class="member-cell">'+
           '<div class="m-avatar">'+esc(m.initials)+'</div>'+
-          '<div><div class="m-name">'+esc(m.name)+(m.isSelf?' <span style="color:var(--text-muted);font-weight:400;font-size:12px;">(you)</span>':'')+'</div>'+
+          '<div><div class="m-name">'+esc(m.name)+(isPreviewedSelf?' <span style="color:var(--text-muted);font-weight:400;font-size:12px;">(you)</span>':'')+'</div>'+
           '<div class="m-email">'+esc(m.email)+'</div></div>'+
         '</div></td>'+
         '<td><span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span></td>'+
@@ -2210,24 +2269,28 @@
     var leaveBtn = e.target.closest('[data-org-leave]');
     if(leaveBtn){
       var org = getActiveOrg();
-      var self = org.members.find(function(m){return m.isSelf;});
+      var self = org.members.find(function(m){return m.id===leaveBtn.getAttribute('data-org-leave');});
       if(!self) return;
       if(self.role === 'Owner'){
         showToast('Transfer ownership before you can leave this organization.');
         return;
       }
+      pendingLeaveOrgMemberId = self.id;
       document.getElementById('leave-org-copy').textContent =
         'You\'ll lose access to ' + org.name + ' and every workspace under it. Another Owner would need to add you back.';
       document.getElementById('leave-org-modal').classList.add('open');
     }
   });
 
+  var pendingLeaveOrgMemberId = null;
   document.getElementById('leave-org-cancel').addEventListener('click', function(){
     document.getElementById('leave-org-modal').classList.remove('open');
+    pendingLeaveOrgMemberId = null;
   });
   document.getElementById('leave-org-confirm').addEventListener('click', function(){
+    if(!pendingLeaveOrgMemberId) return;
     var org = getActiveOrg();
-    var self = org.members.find(function(m){return m.isSelf;});
+    var self = org.members.find(function(m){return m.id===pendingLeaveOrgMemberId;});
     if(!self) return;
     var orgName = org.name;
     org.members = org.members.filter(function(m){return m.id!==self.id;});
@@ -2238,6 +2301,7 @@
     render();
     document.getElementById('leave-org-modal').classList.remove('open');
     showToast('You left ' + orgName + '.');
+    pendingLeaveOrgMemberId = null;
   });
 
   document.getElementById('org-remove-cancel').addEventListener('click', function(){
