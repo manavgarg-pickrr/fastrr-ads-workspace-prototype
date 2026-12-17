@@ -29,6 +29,7 @@
     --danger-bg:rgba(248,113,113,0.12);
     --success:#4ade80;
     --warning:#fbbf24;
+    --logo-bg:#f4ecfb;
     --radius:10px;
     color-scheme: dark;
     /* layout: fixed-width left sidebar (text nav, matches live product) + fluid main content */
@@ -72,7 +73,8 @@
   .collapse-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .collapse-btn:hover{border-color:var(--border-strong);color:var(--text-secondary);}
 
-  .nav{padding:4px 12px 16px;flex:1;min-height:0;overflow-y:auto;}
+  .nav{padding:4px 12px 16px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  .nav::-webkit-scrollbar{display:none;}
   .nav-section{margin-top:14px;}
   .nav-label{font-size:10.5px;font-weight:600;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase;padding:0 8px 6px;}
   .nav-item{
@@ -93,27 +95,53 @@
     padding:10px;border-top:1px solid var(--border);
     position:relative;flex:0 0 auto;
   }
-  .avatar-chip{
-    width:26px;height:26px;border-radius:7px;background:var(--grad);flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1a0a1f;
+  .switcher-row{display:flex;flex-direction:row;gap:6px;align-items:center;}
+  .switcher-divider{width:1px;align-self:stretch;margin:2px 0;background:var(--border);flex:0 0 auto;}
+  .switch-wrap{position:relative;min-width:0;}
+  .switch-wrap.org-wrap{flex:1 1 0%;display:flex;justify-content:center;}
+  .switch-wrap.ws-wrap{flex:4 1 0%;}
+  .org-switch-circle-btn{
+    width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    background:none;border:none;cursor:pointer;
   }
-  .account-btn{
-    width:100%;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;
-    background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;
+  .org-switch-circle-btn:hover{background:rgba(255,255,255,0.05);}
+  .switch-trigger-avatar{
+    width:27px;height:27px;border-radius:50%;background:var(--grad);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1a0a1f;
   }
-  .account-btn:hover{background:rgba(255,255,255,0.05);}
-  .account-btn-text{flex:1;min-width:0;}
-  .account-btn-name{font-size:13px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .account-btn-email{font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .account-btn-chevron{flex:0 0 auto;color:var(--text-muted);}
+  .switch-trigger-chevron{flex:0 0 auto;color:var(--text-muted);}
 
-  .account-popover{
-    position:absolute;left:10px;right:10px;bottom:calc(100% + 6px);z-index:50;
+  .ws-switch-rect-btn{
+    width:100%;display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 9px 6px 6px;border-radius:9px;
+    background:rgba(255,255,255,0.03);border:1px solid var(--border);cursor:pointer;font-family:inherit;
+  }
+  .ws-switch-rect-btn:hover{background:rgba(255,255,255,0.06);border-color:var(--border-strong);}
+  .ws-switch-logo-wrap{position:relative;width:24px;height:24px;flex:0 0 auto;}
+  .ws-switch-logo-fallback{
+    width:24px;height:24px;border-radius:7px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#1a0a1f;
+  }
+  .ws-switch-logo-img{
+    position:absolute;inset:0;width:24px;height:24px;border-radius:7px;object-fit:contain;
+    background:#fff;padding:0;border:1px solid var(--logo-bg);box-sizing:border-box;
+  }
+  .ws-switch-status-dot{
+    position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;
+    background:#22c55e;border:2px solid var(--surface-2);
+  }
+  .ws-switch-rect-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}
+
+  .switch-popover{
+    position:absolute;left:0;bottom:calc(100% + 6px);width:224px;z-index:50;
     background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;
     padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:none;
-    max-height:min(460px,70vh);overflow-y:auto;
+    max-height:min(420px,65vh);overflow-y:auto;
   }
-  .account-popover.open{display:block;}
+  .switch-popover.open{display:block;}
+  #ws-popover-new{left:auto;right:0;width:240px;}
+  .sidebar.collapsed #org-popover,
+  .sidebar.collapsed #ws-popover-new{left:100%;right:auto;bottom:0;top:auto;margin-left:10px;}
   .account-menu-item{
     width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;
     border:none;background:none;color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;
@@ -124,20 +152,6 @@
   .account-menu-item.danger:hover{background:rgba(248,113,113,0.08);color:#f87171;}
 
   /* ---------- Workspace switcher ---------- */
-  .ws-switch-wrap{position:relative;padding:10px 12px 10px;}
-  .ws-switch-btn{
-    width:100%;display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;
-    background:var(--surface);border:1px solid var(--border);cursor:pointer;text-align:left;font-family:inherit;
-  }
-  .ws-switch-btn:hover{border-color:var(--border-strong);}
-  .ws-switch-bubble{
-    width:26px;height:26px;border-radius:7px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    font-size:12px;font-weight:700;color:#1a0a1f;
-  }
-  .ws-switch-text{flex:1;min-width:0;}
-  .ws-switch-name{font-size:13px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .ws-switch-label{font-size:10.5px;color:var(--text-muted);}
-  .ws-switch-chevron{flex:0 0 auto;color:var(--text-muted);}
 
   .ws-popover{
     position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:40;
@@ -146,6 +160,36 @@
   }
   .ws-popover.open{display:block;}
   .ws-popover-label{font-size:10.5px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--text-muted);padding:8px 10px 4px;}
+  .org-popover-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-right:4px;}
+  .org-popover-header .ws-popover-label{padding-right:0;}
+  .org-invite-bell-btn{
+    position:relative;width:26px;height:26px;border-radius:7px;border:none;background:none;
+    color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;
+  }
+  .org-invite-bell-btn:hover{background:rgba(255,255,255,0.06);color:var(--text-primary);}
+  .org-invite-bell-badge{
+    position:absolute;top:-4px;right:-4px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;
+    background:var(--pink);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .org-invite-bell-panel{
+    display:none;position:absolute;bottom:0;left:100%;margin-left:8px;width:260px;z-index:55;
+    background:var(--surface-2);border:1px solid var(--border-strong);border-radius:9px;padding:4px;
+    box-shadow:0 12px 32px rgba(0,0,0,0.45);max-height:min(360px,60vh);overflow-y:auto;
+  }
+  #org-popover.open ~ .org-invite-bell-panel.open{display:block;}
+  .org-invite-row{display:flex;align-items:center;gap:8px;padding:7px 6px;}
+  .org-invite-row + .org-invite-row{border-top:1px solid var(--border);}
+  .org-invite-bubble{width:24px;height:24px;border-radius:7px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#1a0a1f;}
+  .org-invite-info{flex:1;min-width:0;}
+  .org-invite-org-name{font-size:12.5px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .org-invite-meta{font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .org-invite-actions{display:flex;gap:5px;flex:0 0 auto;}
+  .org-invite-accept-btn,.org-invite-decline-btn{width:23px;height:23px;border-radius:6px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:none;cursor:pointer;}
+  .org-invite-accept-btn{color:#22c55e;}
+  .org-invite-accept-btn:hover{background:rgba(34,197,94,0.1);border-color:#22c55e;}
+  .org-invite-decline-btn{color:#f87171;}
+  .org-invite-decline-btn:hover{background:rgba(248,113,113,0.1);border-color:#f87171;}
+  .org-invite-empty{padding:10px 8px;font-size:12px;color:var(--text-muted);text-align:center;}
   .ws-pop-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;cursor:pointer;}
   .ws-pop-row:hover{background:rgba(255,255,255,0.05);}
   .ws-pop-row.active{background:rgba(168,85,247,0.08);}
@@ -158,7 +202,7 @@
   .ws-pop-gear:hover{background:rgba(255,255,255,0.08);color:var(--text-secondary);}
   .ws-popover-divider{height:1px;background:var(--border);margin:6px 2px;}
   .ws-popover-create{
-    width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;
+    width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;white-space:nowrap;
     border:none;background:none;color:var(--active-text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
   }
   .ws-popover-create:hover{background:rgba(168,85,247,0.08);}
@@ -178,36 +222,32 @@
   }
   .view-as select:focus{outline:none;border-color:var(--purple);}
 
-  .invite-bell-wrap{position:relative;}
-  .invite-bell-btn{
-    position:relative;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--surface);
-    color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;
-  }
-  .invite-bell-btn:hover{border-color:var(--border-strong);color:var(--text-primary);}
-  .invite-bell-badge{
-    position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
-    background:var(--pink);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;
-  }
-  .invite-bell-popover{
-    position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:280px;
-    background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;
-    padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:none;
-  }
-  .invite-bell-popover.open{display:block;}
-  .invite-bell-popover-label{font-size:10.5px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--text-muted);padding:8px 10px 4px;}
-  .invite-bell-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;cursor:pointer;}
-  .invite-bell-row:hover{background:rgba(255,255,255,0.05);}
-  .invite-bell-info{flex:1;min-width:0;}
-  .invite-bell-email{font-size:12.5px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .invite-bell-meta{font-size:11px;color:var(--text-muted);}
-  .invite-bell-empty{padding:14px 10px;font-size:12.5px;color:var(--text-muted);text-align:center;}
 
   .nav-item.nav-disabled{opacity:0.42;cursor:not-allowed;}
   .nav-item.nav-disabled:hover{background:none;color:var(--text-secondary);}
   .nav-lock{margin-left:auto;flex:0 0 auto;opacity:0.8;display:none;}
   .nav-item.nav-disabled .nav-lock{display:inline-flex;}
+
+  /* ---------- Sidebar collapse/expand ---------- */
+  .sidebar{transition:width .18s ease;}
+  .sidebar.collapsed{width:76px;flex:0 0 76px;}
+  .sidebar.collapsed .logo-text,
+  .sidebar.collapsed .switch-trigger-chevron,
+  .sidebar.collapsed .ws-switch-rect-name,
+  .sidebar.collapsed .nav-label,
+  .sidebar.collapsed .nav-badge,
+  .sidebar.collapsed .nav-lock{display:none;}
+  .sidebar.collapsed .nav-item{font-size:0;gap:0;justify-content:center;padding-left:0;padding-right:0;}
+  .sidebar.collapsed .switcher-row{flex-direction:column;gap:4px;}
+  .sidebar.collapsed .switcher-divider{display:none;}
+  .sidebar.collapsed .switch-wrap.org-wrap,
+  .sidebar.collapsed .switch-wrap.ws-wrap{flex:none;width:100%;}
+  .sidebar.collapsed .ws-switch-rect-btn{padding:4px;gap:0;border:none;background:none;justify-content:center;}
+  .sidebar.collapsed .sidebar-header{justify-content:center;gap:10px;}
+
   .content{padding:28px 32px 60px;max-width:980px;}
-  #content-accounts,#content-members,#content-org{max-width:none;}
+  #content-accounts,#content-members{max-width:none;}
+  #content-accounts{padding-left:16px;}
 
   .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap;}
   .page-head h1{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-0.3px;}
@@ -242,6 +282,46 @@
   tbody tr:last-child td:first-child{border-radius:0 0 0 14px;}
   tbody tr:last-child td:last-child{border-radius:0 0 14px 0;}
   .card + .card{margin-top:22px;}
+
+  .settings-tabs-layout{display:flex;gap:24px;align-items:stretch;margin-top:22px;}
+  .settings-tabs-nav{
+    flex:0 0 164px;display:flex;flex-direction:column;gap:2px;
+    border-right:1px solid var(--border);padding-right:20px;
+  }
+  .settings-search-wrap{
+    display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border-strong);
+    border-radius:8px;padding:7px 10px;margin-bottom:10px;color:var(--text-muted);
+  }
+  .settings-search-wrap svg{flex:0 0 auto;}
+  .settings-search-wrap input{
+    border:none;background:none;outline:none;color:var(--text-primary);font-size:12.5px;font-family:inherit;width:100%;
+  }
+  #settings-tab-btn-list{display:flex;flex-direction:column;gap:2px;}
+  .settings-tab-btn.hidden{display:none;}
+  .settings-search-empty{color:var(--text-muted);font-size:12px;padding:9px 12px;}
+  .settings-tab-btn{
+    display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:none;background:none;
+    color:var(--text-secondary);font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;width:100%;
+  }
+  .settings-tab-btn svg{flex:0 0 auto;opacity:0.85;}
+  .settings-tab-btn:hover{background:rgba(255,255,255,0.05);color:var(--text-primary);}
+  .settings-tab-btn.active{background:rgba(168,85,247,0.14);color:var(--active-text);}
+  .settings-tabs-content{flex:1;min-width:0;height:520px;overflow-y:auto;}
+  .settings-tabs-content .card{border:none;}
+  .settings-tab-panel{display:none;}
+  .settings-tab-panel.active{display:block;}
+  .color-swatch-btn{
+    width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:#fff;padding:0;
+  }
+  .color-swatch-btn.sel{border-color:var(--text-primary);}
+  .theme-toggle{display:flex;gap:8px;}
+  .theme-toggle-btn{
+    display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;
+  }
+  .theme-toggle-btn:hover{color:var(--text-primary);}
+  .theme-toggle-btn.active{background:rgba(168,85,247,0.14);border-color:var(--purple);color:var(--active-text);}
   .card-head{
     display:flex;align-items:center;justify-content:space-between;
     padding:16px 20px;border-bottom:1px solid var(--border);
@@ -313,7 +393,7 @@
   }
   .modal-overlay.open{display:flex;}
   .modal{
-    background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;
+    position:relative;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:16px;
     width:100%;max-width:440px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.5);
   }
   .modal h3{margin:0 0 6px;font-size:17px;font-weight:600;}
@@ -388,12 +468,58 @@
   .danger-zone h4{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--danger);}
   .danger-zone p{margin:0 0 12px;font-size:12px;color:var(--text-secondary);line-height:1.5;}
 
+  /* ---------- Workspace management sidebar ---------- */
+  .ws-mgmt-layout{display:flex;gap:24px;align-items:stretch;}
+  .ws-mgmt-sidebar{flex:0 0 272px;border-right:1px solid var(--border);padding-right:24px;}
+  .ws-mgmt-main{flex:1;min-width:0;}
+  .ws-mgmt-sidebar-head{
+    display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--text-primary);
+    padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border);
+  }
+  .ws-mgmt-count{
+    background:rgba(168,85,247,0.15);color:var(--active-text);font-size:12px;font-weight:700;
+    border-radius:999px;padding:1px 9px;
+  }
+  .ws-mgmt-card{
+    display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:14px;cursor:pointer;margin-bottom:10px;font-family:inherit;
+  }
+  .ws-mgmt-card:hover{border-color:var(--border-strong);}
+  .ws-mgmt-card.active{border-color:var(--purple);background:rgba(168,85,247,0.08);}
+  .ws-mgmt-card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .ws-mgmt-card-avatar-wrap{position:relative;width:38px;height:38px;flex:0 0 auto;}
+  .ws-mgmt-card-avatar-fallback{
+    width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:14px;font-weight:700;
+  }
+  .ws-mgmt-card-avatar-img{
+    position:absolute;inset:0;width:38px;height:38px;border-radius:10px;object-fit:contain;background:#fff;
+    padding:0;border:1px solid var(--logo-bg);box-sizing:border-box;
+  }
+  .ws-mgmt-card-info{min-width:0;}
+  .ws-mgmt-card-name{font-size:13.5px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ws-mgmt-card-domain{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ws-mgmt-card-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);margin-top:3px;}
+  .ws-mgmt-card-status .dot{width:6px;height:6px;border-radius:999px;background:currentColor;flex:0 0 auto;}
+  .ws-mgmt-card-status.is-active{color:var(--success);}
+  .ws-mgmt-pills{display:flex;gap:6px;flex-wrap:wrap;}
+  .ws-mgmt-pill{
+    font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:999px;
+    background:rgba(255,255,255,0.04);color:var(--text-muted);border:1px solid var(--border);
+  }
+  .ws-mgmt-pill.connected{color:var(--text-secondary);border-color:var(--border-strong);background:rgba(255,255,255,0.06);}
+  .ws-mgmt-add-btn{
+    width:100%;background:none;border:1px dashed var(--border-strong);border-radius:12px;padding:13px;
+    color:var(--active-text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .ws-mgmt-add-btn:hover{background:rgba(168,85,247,0.06);}
+
   /* ---------- Connected accounts ---------- */
   .plat-card{margin-bottom:16px;}
   .plat-header{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;}
   .plat-icon{width:34px;height:34px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
-  .plat-name{font-size:14px;font-weight:600;color:var(--text-primary);}
-  .plat-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-left:auto;}
+  .plat-name{font-size:14px;font-weight:600;color:var(--text-primary);flex:1;}
+  .plat-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;}
   .plat-status.connected{color:var(--success);}
   .plat-status.disconnected{color:var(--text-muted);}
   .plat-status-dot{width:7px;height:7px;border-radius:999px;background:currentColor;flex:0 0 auto;}
@@ -408,6 +534,7 @@
   .plat-toggle.closed{transform:rotate(-90deg);}
   .plat-body{border-top:1px solid var(--border);padding:18px 20px 20px;}
   .plat-body.hidden{display:none;}
+  .plat-body.plat-body-disabled{opacity:.45;pointer-events:none;}
   .sub-block{margin-bottom:16px;}
   .sub-block:last-child{margin-bottom:0;}
   .sub-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
@@ -435,12 +562,29 @@
   .add-acct-opt{padding:8px 10px;border-radius:7px;font-size:13px;color:var(--text-primary);cursor:pointer;}
   .add-acct-opt:hover{background:rgba(255,255,255,0.05);}
   .add-acct-empty{padding:8px 10px;font-size:12px;color:var(--text-muted);}
+  .ws-limit-msg{padding:8px 10px;font-size:12px;color:var(--text-muted);}
+  .ws-mgmt-limit-msg{padding:13px;font-size:12.5px;color:var(--text-muted);text-align:center;border:1px dashed var(--border);border-radius:12px;}
   .acct-empty{font-size:12.5px;color:var(--text-muted);}
+
+  .pc-icon-wrap{display:flex;justify-content:center;margin-bottom:18px;}
+  .pc-icon{width:52px;height:52px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+  #platform-connect-modal h3{margin-bottom:6px;}
+  #platform-connect-modal .sub{margin-bottom:20px;}
+  .pc-option-card{
+    display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s;font-family:inherit;
+  }
+  .pc-option-card + .pc-option-card{margin-top:12px;}
+  .pc-option-card:hover{border-color:var(--border-strong);}
+  .pc-option-title{font-size:14px;font-weight:700;color:var(--text-primary);}
+  .pc-option-sub{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.4;}
 
   /* ---------- Connected Accounts: workspace identity header ---------- */
   .ws-header-card{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--border);}
   .ws-header-left{display:flex;align-items:center;gap:16px;}
   .ws-header-bubble{width:56px;height:56px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#1a0a1f;}
+  .ws-header-logo-wrap{position:relative;width:56px;height:56px;flex:0 0 auto;}
+  .ws-header-logo-img{position:absolute;inset:0;width:56px;height:56px;border-radius:14px;object-fit:contain;background:#fff;padding:3px;border:2px solid var(--logo-bg);box-sizing:border-box;}
   .ws-header-info{display:flex;flex-direction:column;gap:5px;}
   .ws-header-name-row{display:flex;align-items:center;gap:8px;}
   .ws-header-name-row h1{margin:0;font-size:22px;}
@@ -510,6 +654,168 @@
   }
   .invite-result.accepted .icon-circle{background:rgba(74,222,128,0.12);color:var(--success);}
   .invite-result.declined .icon-circle{background:rgba(255,255,255,0.06);color:var(--text-muted);}
+
+  /* ---------- Login screen (shown after logout) ---------- */
+  .login-screen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;}
+  .login-screen.show{display:flex;}
+  .login-card{
+    width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border-strong);
+    border-radius:18px;padding:36px 32px 32px;position:relative;overflow:hidden;
+  }
+  .login-card::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(168,85,247,0.14), transparent 65%);
+  }
+  .login-logo{display:flex;align-items:center;gap:7px;margin-bottom:28px;position:relative;}
+  .login-step{display:none;position:relative;}
+  .login-step.active{display:block;}
+  .login-title{font-size:19px;font-weight:700;margin:0 0 6px;}
+  .login-sub{font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 0 22px;}
+  .login-label{font-size:11.5px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;}
+  .login-phone-row{display:flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;background:var(--surface-2);transition:border-color .15s;}
+  .login-phone-row:focus-within{border-color:var(--purple);}
+  .login-prefix{padding:11px 13px;font-size:13.5px;color:var(--text-secondary);border-right:1px solid var(--border);white-space:nowrap;}
+  .login-phone-inp{flex:1;background:none;border:none;outline:none;color:var(--text-primary);font-size:14.5px;font-weight:600;padding:11px 13px;font-family:inherit;}
+  .login-otp-row{display:flex;gap:9px;justify-content:center;margin-bottom:6px;}
+  .login-otp-box{
+    width:42px;height:48px;border-radius:9px;text-align:center;
+    background:var(--surface-2);border:1.5px solid var(--border-strong);
+    color:var(--text-primary);font-size:18px;font-weight:700;font-family:inherit;outline:none;
+    transition:border-color .15s,background .15s;
+  }
+  .login-otp-box:focus{border-color:var(--purple);background:rgba(168,85,247,0.08);}
+  .login-otp-box.filled{border-color:rgba(168,85,247,0.5);}
+  .login-otp-hint{font-size:12px;color:var(--text-muted);text-align:center;margin-bottom:20px;}
+  .login-btn{
+    width:100%;padding:13px;border-radius:10px;background:var(--grad);color:#fff;border:none;
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:4px;
+  }
+  .login-btn:hover{opacity:.88;}
+  .login-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .login-back{background:none;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;padding:0;margin-top:14px;display:block;width:100%;text-align:center;font-family:inherit;}
+  .login-back:hover{color:var(--text-secondary);}
+
+  /* ---------- FAQ modal ---------- */
+  .faq-container{max-width:900px;margin:0 auto;}
+  .faq-header{text-align:center;margin-bottom:40px;}
+  .faq-icon{
+    width:60px;height:60px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;color:#fff;
+  }
+  .faq-title{
+    font-size:36px;font-weight:700;letter-spacing:-0.5px;margin:0 0 10px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .faq-subtitle{font-size:14.5px;color:var(--text-secondary);margin:0;}
+  .faq-section{margin-bottom:28px;}
+  .faq-section-title{font-size:15px;font-weight:600;color:var(--text-secondary);margin:0 0 14px;}
+  .faq-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;}
+  .faq-item{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+  .faq-item:last-child{margin-bottom:0;}
+  .faq-item-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;}
+  .faq-num{
+    flex:0 0 auto;background:rgba(168,85,247,0.16);color:var(--active-text);font-size:11px;font-weight:700;
+    padding:5px 9px;border-radius:7px;letter-spacing:0.3px;
+  }
+  .faq-question{flex:1;font-size:14.5px;font-weight:600;color:var(--text-primary);}
+  .faq-chevron{flex:0 0 auto;color:var(--text-muted);transition:transform .18s;}
+  .faq-item.open .faq-chevron{transform:rotate(180deg);}
+  .faq-answer{display:none;padding:0 20px 18px 63px;font-size:13.5px;line-height:1.65;color:var(--text-secondary);}
+  .faq-item.open .faq-answer{display:block;}
+  .faq-cta{
+    text-align:center;margin-top:36px;padding:40px 24px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(236,72,153,0.1),rgba(168,85,247,0.08));border:1px solid var(--border-strong);
+  }
+  .faq-cta h2{font-size:22px;font-weight:700;margin:0 0 8px;}
+  .faq-cta p{font-size:13.5px;color:var(--text-secondary);margin:0 0 22px;}
+  .faq-cta-btn{
+    background:var(--grad);color:#fff;border:none;border-radius:10px;padding:13px 30px;
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:opacity .15s;
+  }
+  .faq-cta-btn:hover{opacity:.88;}
+
+  /* ---------- Profile modal ---------- */
+  .modal-x-btn{
+    position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:7px;border:none;background:none;
+    color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .modal-x-btn:hover{background:rgba(255,255,255,0.06);color:var(--text-secondary);}
+  .profile-header{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+  .profile-avatar{
+    width:56px;height:56px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:700;color:#1a0a1f;flex:0 0 auto;
+  }
+  .profile-avatar-wrap{position:relative;flex:0 0 auto;}
+  .profile-avatar-edit-btn{
+    position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;
+    background:var(--surface-2);border:2px solid var(--surface);color:var(--text-secondary);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .profile-avatar-edit-btn:hover{color:var(--text-primary);background:rgba(255,255,255,0.1);}
+  .profile-avatar-picker{
+    position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:216px;
+    background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;
+    padding:10px;box-shadow:0 12px 32px rgba(0,0,0,0.45);
+  }
+  .profile-avatar-picker-label{font-size:10.5px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+  .profile-avatar-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+  .profile-avatar-swatch{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;padding:0;}
+  .profile-avatar-swatch.selected{border-color:#fff;}
+  .profile-header h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-0.3px;}
+  .profile-header p{margin:0;font-size:13.5px;color:var(--text-secondary);}
+  .profile-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px 0;margin-bottom:20px;}
+  .profile-card-title{font-size:12px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;color:var(--text-muted);padding:14px 20px 8px;}
+  .profile-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-top:1px solid var(--border);}
+  .profile-card-title + .profile-row{border-top:none;}
+  .profile-row-label{font-size:11.5px;color:var(--text-muted);margin-bottom:3px;}
+  .profile-row-value{font-size:14px;font-weight:500;color:var(--text-primary);}
+  .profile-role-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(168,85,247,0.14);color:var(--active-text);white-space:nowrap;}
+
+  /* ---------- Plans screen ---------- */
+  .plans-head{text-align:center;margin:12px 0 36px;}
+  .plans-head h1{font-size:28px;font-weight:800;margin:0 0 8px;letter-spacing:-0.4px;}
+  .plans-head p{margin:0;font-size:14px;color:var(--text-secondary);}
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;margin-top:18px;}
+  .plan-card{
+    position:relative;background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;
+    padding:28px 24px;display:flex;flex-direction:column;overflow:visible;
+  }
+  .plan-card.active{
+    border-color:rgba(168,85,247,0.55);
+    background:linear-gradient(160deg,rgba(168,85,247,0.16),rgba(236,72,153,0.05) 55%,var(--surface) 85%);
+    box-shadow:0 0 0 1px rgba(168,85,247,0.18),0 24px 50px rgba(168,85,247,0.12);
+  }
+  .plan-active-tag{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;
+    font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;display:flex;align-items:center;gap:5px;
+    box-shadow:0 6px 18px rgba(168,85,247,0.45);z-index:2;white-space:nowrap;
+  }
+  .plan-sparkles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:16px;}
+  .plan-sparkles svg{position:absolute;color:var(--text-primary);opacity:0.35;}
+  .plan-badge{
+    position:relative;z-index:1;display:inline-block;align-self:flex-start;background:rgba(255,255,255,0.08);color:var(--text-secondary);
+    font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .plan-price{position:relative;z-index:1;display:flex;align-items:baseline;gap:3px;font-size:32px;font-weight:800;color:var(--text-primary);margin-bottom:10px;}
+  .plan-price .unit{font-size:13.5px;font-weight:500;color:var(--text-muted);margin-left:2px;}
+  .plan-renew{position:relative;z-index:1;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted);margin-bottom:22px;}
+  .plan-renew svg{flex:0 0 auto;color:#60a5fa;}
+  .plan-features{position:relative;z-index:1;list-style:none;margin:0;padding:0;flex:1;}
+  .plan-features li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-secondary);padding:7px 0;}
+  .plan-features li b{color:var(--text-primary);font-weight:700;}
+  .plan-check{flex:0 0 auto;color:var(--purple);}
+  .plan-upgrade-btn{
+    position:relative;z-index:1;margin-top:26px;width:100%;background:var(--surface-2);border:1px solid var(--border-strong);
+    color:var(--text-primary);padding:13px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;
+  }
+  .plan-upgrade-btn:hover{border-color:rgba(255,255,255,0.3);}
+  .plans-banner{
+    margin-top:28px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:12px;
+    padding:16px 20px;display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--text-secondary);
+  }
+  .plans-banner svg{color:#60a5fa;flex:0 0 auto;}
+  .plans-banner a{color:#60a5fa;font-weight:600;text-decoration:none;}
+  .plans-banner a:hover{text-decoration:underline;}
 
   /* ---------- Home dashboard ---------- */
   .welcome h1{font-size:22px;font-weight:600;margin:0 0 4px;letter-spacing:-0.3px;}
@@ -585,39 +891,8 @@
     </button>
   </div>
 
-  <div class="ws-switch-wrap">
-    <button class="ws-switch-btn" id="ws-switch-btn">
-      <div class="ws-switch-bubble" id="ws-switch-bubble">N</div>
-      <div class="ws-switch-text">
-        <div class="ws-switch-name" id="ws-switch-name">Nike India</div>
-        <div class="ws-switch-label">Workspace</div>
-      </div>
-      <svg class="ws-switch-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-    <div class="ws-popover" id="ws-popover">
-      <div class="ws-popover-label">Workspaces</div>
-      <div id="ws-popover-list"></div>
-      <div class="ws-popover-divider"></div>
-      <button class="ws-popover-create" id="ws-create-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Create workspace
-      </button>
-    </div>
-  </div>
 
   <nav class="nav">
-    <div class="nav-section">
-      <div class="nav-label">Workspace</div>
-      <button class="nav-item" id="nav-members">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Members &amp; Roles
-      </button>
-      <button class="nav-item" id="nav-accounts">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        Connected Accounts
-      </button>
-    </div>
-
     <div class="nav-section">
       <div class="nav-label">Overview</div>
       <button class="nav-item" id="nav-home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
@@ -685,6 +960,14 @@
     </div>
 
     <div class="nav-section">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item" id="nav-accounts">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Workspace management
+      </button>
+    </div>
+
+    <div class="nav-section">
       <div class="nav-label">Subscription</div>
       <a class="nav-item" data-perm="billing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Explore Plans<svg class="nav-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>
       <a class="nav-item" data-perm="billing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Plan Insights<svg class="nav-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>
@@ -692,44 +975,70 @@
   </nav>
 
   <div class="sidebar-footer">
-    <button class="account-btn" id="account-btn">
-      <div class="avatar-chip" id="my-avatar">S</div>
-      <div class="account-btn-text">
-        <div class="account-btn-name" id="account-btn-org-name">Shiprocket</div>
-        <div class="account-btn-email" id="account-btn-org-meta">4 members</div>
+    <div class="switcher-row">
+      <div class="switch-wrap org-wrap">
+        <button class="org-switch-circle-btn" id="org-switch-btn" title="Switch organization">
+          <div class="switch-trigger-avatar" id="org-switch-avatar">S</div>
+        </button>
+        <div class="switch-popover" id="org-popover">
+          <div class="org-popover-header">
+            <div class="ws-popover-label">Organizations</div>
+            <button class="org-invite-bell-btn" id="org-invite-bell-btn" title="Organization invitations">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="org-invite-bell-badge" id="org-invite-bell-badge" style="display:none;">0</span>
+            </button>
+          </div>
+          <div id="account-org-list"></div>
+          <div class="ws-popover-divider"></div>
+          <button class="account-menu-item" id="account-settings-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </button>
+          <button class="account-menu-item" id="account-profile-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </button>
+          <button class="account-menu-item" id="account-plans-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Explore plans
+          </button>
+          <button class="account-menu-item" id="account-faqs-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            FAQs
+          </button>
+          <div class="ws-popover-divider"></div>
+          <button class="account-menu-item danger" id="account-logout-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Log out
+          </button>
+        </div>
+        <div class="org-invite-bell-panel" id="org-invite-bell-panel">
+          <div class="ws-popover-label">Organization invitations</div>
+          <div id="org-invite-bell-list"></div>
+        </div>
       </div>
-      <svg class="account-btn-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-    <div class="account-popover" id="account-popover">
-      <div class="ws-popover-label">Organizations</div>
-      <div id="account-org-list"></div>
-      <div class="ws-popover-divider"></div>
-      <button class="ws-popover-create" id="account-create-org-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Create organization
-      </button>
-      <div class="ws-popover-divider"></div>
-      <button class="account-menu-item" id="account-settings-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Settings
-      </button>
-      <button class="account-menu-item" id="account-profile-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Profile
-      </button>
-      <button class="account-menu-item" id="account-plans-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        View all plans
-      </button>
-      <button class="account-menu-item" id="account-faqs-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        FAQs
-      </button>
-      <div class="ws-popover-divider"></div>
-      <button class="account-menu-item danger" id="account-logout-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        Log out
-      </button>
+      <div class="switcher-divider"></div>
+      <div class="switch-wrap ws-wrap">
+        <button class="ws-switch-rect-btn" id="ws-switch-btn-new" title="Switch workspace">
+          <div class="ws-switch-logo-wrap">
+            <div class="ws-switch-logo-fallback" id="ws-switch-avatar">N</div>
+            <img class="ws-switch-logo-img" id="ws-switch-logo-img" alt="" style="display:none;">
+            <span class="ws-switch-status-dot" title="Active"></span>
+          </div>
+          <div class="ws-switch-rect-name" id="ws-switch-name">Nike India</div>
+          <svg class="switch-trigger-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+        <div class="switch-popover" id="ws-popover-new">
+          <div class="ws-popover-label">Switch Workspace</div>
+          <div id="ws-popover-list-new"></div>
+          <div class="ws-popover-divider"></div>
+          <button class="ws-popover-create" id="ws-create-btn-new">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add New Workspace
+          </button>
+          <div class="ws-limit-msg" id="ws-limit-msg" style="display:none;">Workspace limit reached (3/3). Remove a workspace to add another.</div>
+        </div>
+      </div>
     </div>
   </div>
 </aside>
@@ -738,16 +1047,6 @@
   <div class="topbar">
     <div>Fastrr Ads / <b id="breadcrumb-label">Home</b></div>
     <div style="display:flex;align-items:center;gap:14px;">
-      <div class="invite-bell-wrap">
-        <button class="invite-bell-btn" id="invite-bell-btn" title="Workspace invitations">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="invite-bell-badge" id="invite-bell-badge" style="display:none;">0</span>
-        </button>
-        <div class="invite-bell-popover" id="invite-bell-popover">
-          <div class="invite-bell-popover-label">Invitations</div>
-          <div id="invite-bell-list"></div>
-        </div>
-      </div>
       <div class="view-as" title="Demo-only: preview how the UI gates by role">
         Viewing as
         <select id="view-as-select">
@@ -856,11 +1155,8 @@
   <div class="content" id="content-members" style="display:none;">
     <div class="page-head">
       <div>
-        <div class="head-title-row">
-          <h1>Members &amp; Roles</h1>
-          <button class="info-btn" id="perm-info-btn" title="What can each role do?">i</button>
-        </div>
-        <p>Manage who has access to the <b style="color:var(--text-primary)" id="ws-name-members">Nike India</b> workspace and what they can do here.</p>
+        <h1>Members</h1>
+        <p>Everyone with access to the <b style="color:var(--text-primary)" id="ws-name-members">Nike India</b> workspace. Roles and permissions are managed at the <a href="#organization" style="color:var(--active-text);">organization level</a>.</p>
       </div>
       <button class="btn-primary" id="invite-btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -874,7 +1170,7 @@
       </div>
       <table>
         <thead>
-          <tr><th>Member</th><th>Role</th><th>Joined</th><th></th></tr>
+          <tr><th>Member</th><th>Joined</th><th></th></tr>
         </thead>
         <tbody id="members-tbody"></tbody>
       </table>
@@ -890,74 +1186,242 @@
   </div>
 
   <div class="content" id="content-accounts" style="display:none;">
-    <div class="ws-header-card">
-      <div class="ws-header-left">
-        <div class="ws-header-bubble" id="accounts-ws-bubble">N</div>
-        <div class="ws-header-info">
-          <div class="ws-header-name-row">
-            <h1 id="accounts-ws-name">Nike India</h1>
-            <button class="ws-header-edit-btn" id="accounts-rename-btn" title="Rename workspace">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            </button>
-          </div>
-          <a class="ws-header-domain" id="accounts-ws-domain-link" href="#" target="_blank" rel="noopener noreferrer">
-            <span id="accounts-ws-domain-text">nikeindia.com</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-          <div class="ws-header-status-row">
-            <span class="ws-header-status-pill" id="accounts-ws-status"><span class="dot"></span>Inactive</span>
-          </div>
-        </div>
+    <div class="ws-mgmt-layout">
+      <div class="ws-mgmt-sidebar">
+        <div class="ws-mgmt-sidebar-head">Your Workspaces <span class="ws-mgmt-count" id="ws-mgmt-count"></span></div>
+        <div id="ws-mgmt-list"></div>
+        <button class="ws-mgmt-add-btn" id="ws-mgmt-add-btn">+ Add New Workspace</button>
+        <div class="ws-mgmt-limit-msg" id="ws-mgmt-limit-msg" style="display:none;">Workspace limit reached (3/3). Remove a workspace to add another.</div>
       </div>
-      <button class="btn-remove-ws" id="accounts-remove-ws-btn">Remove workspace</button>
+      <div class="ws-mgmt-main">
+        <div class="ws-header-card">
+          <div class="ws-header-left">
+            <div class="ws-header-logo-wrap">
+              <div class="ws-header-bubble" id="accounts-ws-bubble">N</div>
+              <img class="ws-header-logo-img" id="accounts-ws-logo-img" alt="" style="display:none;">
+            </div>
+            <div class="ws-header-info">
+              <div class="ws-header-name-row">
+                <h1 id="accounts-ws-name">Nike India</h1>
+                <button class="ws-header-edit-btn" id="accounts-rename-btn" title="Rename workspace">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+              </div>
+              <a class="ws-header-domain" id="accounts-ws-domain-link" href="#" target="_blank" rel="noopener noreferrer">
+                <span id="accounts-ws-domain-text">nikeindia.com</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              </a>
+              <div class="ws-header-status-row">
+                <span class="ws-header-status-pill" id="accounts-ws-status"><span class="dot"></span>Inactive</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-remove-ws" id="accounts-remove-ws-btn">Remove workspace</button>
+        </div>
+        <p class="sub" id="accounts-no-access-note" style="display:none;color:var(--text-muted);font-size:12.5px;margin:-12px 0 18px;">Only Owners and Admins can connect, reconnect or remove accounts. You're viewing this as a <span id="accounts-no-access-role"></span>.</p>
+        <div id="accounts-list"></div>
+      </div>
     </div>
-    <p class="sub" id="accounts-no-access-note" style="display:none;color:var(--text-muted);font-size:12.5px;margin:-12px 0 18px;">Only Owners and Admins can connect, reconnect or remove accounts. You're viewing this as a <span id="accounts-no-access-role"></span>.</p>
-    <div id="accounts-list"></div>
   </div>
 
-  <div class="content" id="content-org" style="display:none;">
-    <div class="ws-header-card">
-      <div class="ws-header-left">
-        <div class="ws-header-bubble" id="org-bubble">S</div>
-        <div class="ws-header-info">
-          <div class="ws-header-name-row">
-            <h1 id="org-name-heading">Shiprocket</h1>
+  <!-- Organization settings modal -->
+  <div class="modal-overlay" id="org-settings-modal">
+    <div class="modal" style="max-width:1080px;">
+      <button class="modal-x-btn" id="org-settings-close-x-btn" title="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div style="max-height:min(78vh,720px);overflow-y:auto;margin:0 -4px;padding:0 4px;">
+        <div class="ws-header-card">
+          <div class="ws-header-left">
+            <div class="ws-header-bubble" id="org-bubble">S</div>
+            <div class="ws-header-info">
+              <div class="ws-header-name-row">
+                <h1 id="org-name-heading">Shiprocket</h1>
+              </div>
+              <div class="ws-header-domain" style="cursor:default;">
+                <span id="org-sub-copy">4 members &middot; 2 workspaces</span>
+                <span id="org-created-copy" style="color:var(--text-muted);"></span>
+              </div>
+            </div>
           </div>
-          <div class="ws-header-domain" style="cursor:default;">
-            <span id="org-sub-copy">4 members &middot; 2 workspaces</span>
+        </div>
+
+        <div class="settings-tabs-layout">
+          <div class="settings-tabs-nav">
+            <div class="settings-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="settings-search-input" placeholder="Search settings">
+            </div>
+            <div id="settings-tab-btn-list">
+            <button class="settings-tab-btn active" data-settings-tab="account">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Account
+            </button>
+            <button class="settings-tab-btn" data-settings-tab="roles">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Roles &amp; Permissions
+            </button>
+            <button class="settings-tab-btn" data-settings-tab="billing">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Billing
+            </button>
+            <button class="settings-tab-btn" data-settings-tab="appearance">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h1.99c3.05 0 5.55-2.5 5.55-5.56C22 6 17.5 2 12 2z"/><circle cx="6.5" cy="12.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/></svg>
+              Appearance
+            </button>
+            </div>
+            <div class="settings-search-empty" id="settings-search-empty" style="display:none;">No matching settings.</div>
+          </div>
+          <div class="settings-tabs-content">
+            <div class="settings-tab-panel active" id="settings-tab-account">
+              <div class="card">
+                <div class="card-head"><h2>Account</h2></div>
+                <div style="padding:16px 20px;">
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:12px;">Organization name</div>
+                  <div style="display:flex;gap:10px;max-width:420px;align-items:flex-start;">
+                    <div class="field" style="flex:1;margin-bottom:0;">
+                      <input type="text" id="org-account-name-input" placeholder="Organization name">
+                    </div>
+                    <button class="btn-secondary" id="org-account-name-save">Save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="settings-tab-panel" id="settings-tab-roles">
+              <div class="card">
+                <div class="card-head">
+                  <div class="head-title-row"><h2>Organization members <span class="count" id="org-members-count"></span></h2>
+                  <button class="info-btn" id="perm-info-btn" title="What can each role do?">i</button></div>
+                  <button class="btn-primary" id="org-invite-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add member
+                  </button>
+                </div>
+                <table>
+                  <thead><tr><th>Member</th><th>Role</th><th>Shared workspaces</th><th>Joined</th><th></th></tr></thead>
+                  <tbody id="org-members-tbody"></tbody>
+                </table>
+              </div>
+              <p class="sub" id="org-no-access-note" style="display:none;color:var(--text-muted);font-size:12.5px;margin-top:12px;">Only Owners and Admins can manage members. Billing is Owner-only. You're viewing this as a <span id="org-no-access-role"></span>.</p>
+            </div>
+            <div class="settings-tab-panel" id="settings-tab-billing">
+              <div class="card">
+                <div class="card-head"><h2>Billing</h2></div>
+                <div id="org-billing-body" style="padding:16px 20px;"></div>
+              </div>
+            </div>
+            <div class="settings-tab-panel" id="settings-tab-appearance">
+              <div class="card">
+                <div class="card-head"><h2>Appearance</h2></div>
+                <div style="padding:16px 20px;">
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Organization color</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Used for this organization's avatar across the app.</div>
+                  <div id="org-color-swatches" style="display:flex;gap:10px;"></div>
+                  <div style="height:1px;background:var(--border);margin:20px 0;"></div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Theme</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Choose how Fastrr Ads looks on this device.</div>
+                  <div class="theme-toggle" id="theme-toggle">
+                    <button class="theme-toggle-btn" data-theme-pref="day">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                      Day
+                    </button>
+                    <button class="theme-toggle-btn active" data-theme-pref="night">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                      Night
+                    </button>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Demo preview only — the interface stays on its dark theme for now.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
-        <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:6px;white-space:nowrap;" title="Demo-only: preview organization-level gating">
-          Viewing as
-          <select id="org-view-as-select" style="background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;">
-            <option value="Owner">Owner</option>
-            <option value="Member">Member</option>
-          </select>
-        </label>
-        <button class="btn-primary" id="org-invite-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add member
-        </button>
+    </div>
+  </div>
+
+  <!-- Explore plans modal -->
+  <div class="modal-overlay" id="plans-modal">
+    <div class="modal" style="max-width:980px;">
+      <button class="modal-x-btn" id="plans-close-x-btn" title="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div style="max-height:min(78vh,720px);overflow-y:auto;margin:0 -4px;padding:0 4px;">
+    <div class="plans-head">
+      <h1>Purchase a subscription</h1>
+      <p>Choose the plan that works for you.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card active">
+        <div class="plan-active-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          Active
+        </div>
+        <div class="plan-sparkles">
+          <svg width="14" height="14" style="top:18px;right:70px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="9" height="9" style="top:48px;right:34px;opacity:0.5;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="7" height="7" style="top:88px;right:58px;opacity:0.4;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="10" height="10" style="top:14px;right:18px;opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+        </div>
+        <span class="plan-badge">Standard Plan</span>
+        <div class="plan-price">₹10000<span class="unit">/month</span></div>
+        <div class="plan-renew">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Renews on: 06 Jan 2027
+        </div>
+        <ul class="plan-features">
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>5</b>&nbsp;Accounts</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>50</b>&nbsp;Audit Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>200</b>&nbsp;Static Generations</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>25</b>&nbsp;Competitor Brand Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>Unlimited</b>&nbsp;Engaged User Downloads</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>20</b>&nbsp;Custom Rules to Manage ad-spend</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-sparkles">
+          <svg width="12" height="12" style="top:22px;right:60px;opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="8" height="8" style="top:52px;right:28px;opacity:0.4;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="9" height="9" style="top:90px;right:14px;opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+        </div>
+        <span class="plan-badge">Pro Plan</span>
+        <div class="plan-price">₹25000<span class="unit">/month</span></div>
+        <ul class="plan-features">
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>25</b>&nbsp;Accounts</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>250</b>&nbsp;Audit Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>1000</b>&nbsp;Static Generations</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>50</b>&nbsp;Competitor Brand Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>Unlimited</b>&nbsp;Engaged User Downloads</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>30</b>&nbsp;Custom Rules to Manage ad-spend</li>
+        </ul>
+        <button class="plan-upgrade-btn" id="plan-upgrade-pro-btn">Upgrade Now</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-sparkles">
+          <svg width="11" height="11" style="top:20px;right:66px;opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="8" height="8" style="top:56px;right:30px;opacity:0.4;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+          <svg width="9" height="9" style="top:94px;right:12px;opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 3.5 1 6.2 2 7.2s3.7 1.7 7.2 2c-3.5.3-6.2 1-7.2 2s-1.7 3.7-2 7.2c-.3-3.5-1-6.2-2-7.2s-3.7-1.7-7.2-2c3.5-.3 6.2-1 7.2-2s1.7-3.7 2-7.2z"/></svg>
+        </div>
+        <span class="plan-badge">Free Plan</span>
+        <div class="plan-price">₹0<span class="unit">/3 days trial</span></div>
+        <ul class="plan-features">
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>1</b>&nbsp;Account</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>5</b>&nbsp;Audit Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>25</b>&nbsp;Static Generations</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>5</b>&nbsp;Competitor Brand Reports</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>Unlimited</b>&nbsp;Engaged User Downloads</li>
+          <li><svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><b>10</b>&nbsp;Custom Rules to Manage ad-spend</li>
+        </ul>
       </div>
     </div>
-
-    <div class="card">
-      <div class="card-head"><h2>Billing</h2></div>
-      <div id="org-billing-body" style="padding:16px 20px;"></div>
+    <div class="plans-banner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>Need to down-tier your plan? Reach out to <a href="mailto:ads-connect@shiprocket.com">ads-connect@shiprocket.com</a></span>
     </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>Organization members <span class="count" id="org-members-count"></span></h2>
       </div>
-      <table>
-        <thead><tr><th>Member</th><th>Role</th><th>Joined</th><th></th></tr></thead>
-        <tbody id="org-members-tbody"></tbody>
-      </table>
     </div>
-    <p class="sub" id="org-no-access-note" style="display:none;color:var(--text-muted);font-size:12.5px;margin-top:12px;">Only the Org Owner can manage members and billing. You're viewing this as a <span id="org-no-access-role"></span>.</p>
   </div>
 </main>
 </div>
@@ -1005,6 +1469,207 @@
   </div>
 </div>
 
+<!-- Login screen: shown after logging out, lets you log back in -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg class="logo-mark" width="16" height="16" viewBox="0 0 18 18"><rect class="bar" x="1" y="3" width="11" height="4" rx="1.5" transform="skewX(-12)"/><rect class="bar2" x="4" y="10" width="13" height="4" rx="1.5" transform="skewX(-12)"/></svg>
+      <div class="logo-text" style="text-align:left;"><div class="word">fastrr</div><div class="sub">Ads</div></div>
+    </div>
+
+    <div class="login-step active" id="login-step-phone">
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-sub">Enter your phone number to continue</p>
+      <div class="login-label">Phone number</div>
+      <div class="login-phone-row">
+        <span class="login-prefix">🇮🇳 +91</span>
+        <input class="login-phone-inp" id="login-phone-inp" type="tel" maxlength="10" placeholder="98765 43210" inputmode="numeric">
+      </div>
+      <button class="login-btn" id="login-phone-btn" disabled style="margin-top:20px;">Send OTP →</button>
+    </div>
+
+    <div class="login-step" id="login-step-otp">
+      <h1 class="login-title">Verify OTP</h1>
+      <p class="login-sub" id="login-otp-sub">Sent to +91 XXXXX XXXXX</p>
+      <div class="login-label" style="text-align:center;margin-bottom:16px;">Enter 6-digit code</div>
+      <div class="login-otp-row">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+        <input class="login-otp-box" type="tel" maxlength="1" inputmode="numeric">
+      </div>
+      <div class="login-otp-hint">Use any 6 digits for this demo</div>
+      <button class="login-btn" id="login-otp-btn" disabled>Verify OTP →</button>
+      <button class="login-back" id="login-back-btn">← Change number</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ modal -->
+<div class="modal-overlay" id="faq-modal">
+  <div class="modal" style="max-width:900px;">
+    <button class="modal-x-btn" id="faq-close-x-btn" title="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div style="max-height:min(78vh,720px);overflow-y:auto;margin:0 -4px;padding:0 4px;">
+  <div class="faq-container">
+    <div class="faq-header">
+      <div class="faq-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h1 class="faq-title">Frequently Asked Questions</h1>
+      <p class="faq-subtitle">Everything you need to know about our platform</p>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Product Understanding</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What exactly is Shiprocket Studio in simple terms?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Shiprocket Studio is an AI-powered workspace that connects to your ad accounts, audits your creatives and campaigns, and surfaces what's working, what isn't, and what to do next — all in one place.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Who is the ideal merchant for Shiprocket Studio?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Any D2C or e-commerce brand running paid ads on Meta or Google who wants a clearer, faster read on creative and campaign performance — whether you manage ads in-house or through an agency.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">Can beginners use this tool?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes. Every report comes with plain-language explanations and suggested next steps, so you don't need a performance-marketing background to act on the insights.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Ad Account Connection</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">How does the tool connect to merchant ad accounts?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">You connect your Meta and Google ad accounts through a secure, one-time login from the Workspace management page — no manual exports or spreadsheets required.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Does Shiprocket Studio run ads automatically?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">No. Studio analyzes and recommends, but every change to a live campaign — budgets, creatives, audiences — is made by you or your team. Nothing launches without your approval.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">What permissions does Studio require from the merchant?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Only read access to your ad account's campaign, creative and performance data by default. Write access — to launch or pause ads, for example — is requested separately and only when you choose to use those features.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">04</span><span class="faq-question">Is merchant data safe?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes — data is encrypted in transit and at rest, scoped to your workspace, and never shared across organizations. You can disconnect any ad account at any time from Workspace management.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Creative Audit</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What is a creative audit?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">A creative audit is an automated review of every ad creative in an ad account — flagging which ads are scaling, which are declining, and why, based on spend trends and engagement signals.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">What does "scaling" and "descaling" mean?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">A scaling ad is spending more while holding or improving its efficiency — a sign to keep feeding it budget. A descaling ad is losing efficiency as spend increases, usually a sign of creative fatigue.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">How does Studio evaluate which ads are good or bad?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Studio looks at spend trend, cost efficiency (like CPA or ROAS), frequency and engagement together — not just one metric — to judge whether an ad is still performing or needs to be refreshed.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Deep Creative Analysis</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What is "hook analysis"?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Hook analysis breaks down the first few seconds of a video ad — the opening visual, line or motion — to show which hooks are holding attention and which ones lose viewers immediately.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">What is storytelling style analysis?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">It identifies the narrative pattern an ad uses — problem/solution, testimonial, before/after, and so on — so you can see which storytelling styles are actually converting for your brand.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">Why is this important for merchants?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Knowing why an ad works, not just that it works, lets you brief new creative with confidence instead of guessing — which shortens your creative testing cycle.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Performance Analytics</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What levels of performance analytics are available?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Studio reports at the account, campaign, ad set and individual ad level, so you can zoom out for the big picture or drill into a single creative's numbers.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Can merchants analyze audience performance?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes — audience-level breakdowns show which segments are responding best, so you can shift budget toward the audiences actually driving results.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">Does Studio detect mistakes in campaigns?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes. Studio flags common issues automatically — like overlapping audiences, missing conversion events, or budgets capped too low to spend — before they quietly cost you performance.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Competitor Analysis</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">How does competitor tracking work?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Add a competitor's brand or page, and Studio continuously pulls their live ads so you can see what they're running without manually checking their pages.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Why is competitor analysis useful?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">It shows you the angles, offers and creative formats competitors are actively investing in — a fast way to spot gaps and opportunities in your own strategy.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">03</span><span class="faq-question">Can merchants save competitor ads?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes — save any competitor ad to your own collection for reference when briefing your next creative.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Ad Library</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What is the 3L+ ads library?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">It's a curated library of high-performing ads that have each driven over 3 lakh in tracked results, searchable by industry, format and angle for creative inspiration.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">How is this useful for merchants?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Instead of starting from a blank page, you can browse proven creative patterns in your category and adapt what's already working elsewhere.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">AI Ad Creation</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">How does AI ad creation work?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">You provide your product, brand assets and a goal, and Studio's AI generates ready-to-use ad variants — copy, visuals and formats — tailored to your brand.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Who benefits most from AI ad creation?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Teams without an in-house design or copywriting bench, or anyone who needs to test many creative variants quickly without commissioning each one individually.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Ad Scoring</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What is the ad score out of 100?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">A single composite score that summarizes an ad's creative and performance health — hook strength, pacing, fatigue risk and efficiency — so you can compare ads at a glance.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">Does the tool suggest improvements?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">Yes — alongside every score, Studio lists specific, actionable changes, like shortening the hook or refreshing the creative, to help raise it.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-section-title">Future Features</div>
+      <div class="faq-card" data-faq-group>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">01</span><span class="faq-question">What is the bulk ad launcher?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">An upcoming tool to generate and launch many ad variants — across formats, audiences or products — in a single batch instead of one at a time.</div></div>
+        <div class="faq-item"><div class="faq-item-head"><span class="faq-num">02</span><span class="faq-question">What is audience purchase?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-answer">A planned marketplace feature letting merchants license high-performing lookalike or interest-based audiences built from aggregated, privacy-safe signals.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-cta">
+      <h2>Still have questions?</h2>
+      <p>Can't find the answer you're looking for? Please chat with our friendly team.</p>
+      <button class="faq-cta-btn" id="faq-contact-btn">Get in Touch</button>
+    </div>
+  </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile screen -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-x-btn" id="profile-close-x-btn" title="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="profile-header">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar">MG</div>
+        <button class="profile-avatar-edit-btn" id="profile-avatar-edit-btn" title="Change avatar color">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <div class="profile-avatar-picker" id="profile-avatar-picker" style="display:none;">
+          <div class="profile-avatar-picker-label">Choose avatar color</div>
+          <div class="profile-avatar-swatches" id="profile-avatar-swatches"></div>
+        </div>
+      </div>
+      <div>
+        <h1 id="profile-name">Manav Garg</h1>
+        <p id="profile-email-sub">manav@shiprocket.com</p>
+      </div>
+    </div>
+
+    <div style="max-height:min(50vh,400px);overflow-y:auto;margin:0 -4px;padding:0 4px;">
+      <div class="profile-card">
+        <div class="profile-card-title">Personal info</div>
+        <div class="profile-row">
+          <div><div class="profile-row-label">Name</div><div class="profile-row-value" id="profile-info-name">Manav Garg</div></div>
+        </div>
+        <div class="profile-row">
+          <div><div class="profile-row-label">Email</div><div class="profile-row-value" id="profile-info-email">manav@shiprocket.com</div></div>
+        </div>
+        <div class="profile-row">
+          <div>
+            <div class="profile-row-label">Phone number</div>
+            <div class="profile-row-value">+91 98765 43210</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card" style="padding:0;">
+        <table>
+          <thead><tr><th>Organization</th><th>Role</th><th>No. of Workspaces shared</th></tr></thead>
+          <tbody id="profile-access-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Invite modal -->
 <div class="modal-overlay" id="invite-modal">
   <div class="modal" style="max-width:460px;">
@@ -1030,15 +1695,7 @@
         <input type="email" id="invite-email" placeholder="name@company.com" autocomplete="off">
         <div class="err">Enter a valid email address.</div>
       </div>
-      <div class="field">
-        <label>Role in this workspace</label>
-        <div class="role-pick" id="invite-role-pick">
-          <div class="role-pick-opt sel" data-role="Admin">Admin</div>
-          <div class="role-pick-opt" data-role="Editor">Editor</div>
-          <div class="role-pick-opt" data-role="Viewer">Viewer</div>
-        </div>
-      </div>
-      <p class="invite-org-footnote" style="margin:-8px 0 16px;">Adds them to the organization and this workspace once accepted.</p>
+      <p class="invite-org-footnote" style="margin:-8px 0 16px;">Adds them to the organization as a Viewer and to this workspace once accepted. An Owner or Admin can change their role from the Organization page afterwards.</p>
       <div class="modal-actions">
         <button class="btn-secondary" id="invite-cancel">Cancel</button>
         <button class="btn-primary" id="invite-send">Send invite</button>
@@ -1056,6 +1713,14 @@
       <label>Email address</label>
       <input type="email" id="org-invite-email" placeholder="name@company.com" autocomplete="off">
       <div class="err">Enter a valid email address.</div>
+    </div>
+    <div class="field">
+      <label>Role</label>
+      <div class="role-pick" id="org-invite-role-pick">
+        <div class="role-pick-opt sel" data-role="Admin">Admin</div>
+        <div class="role-pick-opt" data-role="Editor">Editor</div>
+        <div class="role-pick-opt" data-role="Viewer">Viewer</div>
+      </div>
     </div>
     <div class="modal-actions">
       <button class="btn-secondary" id="org-invite-cancel">Cancel</button>
@@ -1112,22 +1777,6 @@
   </div>
 </div>
 
-<!-- Transfer ownership modal -->
-<div class="modal-overlay" id="transfer-modal">
-  <div class="modal">
-    <h3>Transfer ownership</h3>
-    <p class="sub">Make <b style="color:var(--text-primary)" id="transfer-target-name">this member</b> the new Owner of <b style="color:var(--text-primary)" id="ws-name-transfer-modal">Nike India</b>?</p>
-    <div class="warn-box">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <span>You'll drop to <b style="color:var(--text-primary)">Admin</b> on this workspace once the transfer completes. This can't be undone automatically — the new Owner would need to transfer it back.</span>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-secondary" id="transfer-cancel">Cancel</button>
-      <button class="btn-primary" id="transfer-confirm">Transfer ownership</button>
-    </div>
-  </div>
-</div>
-
 <!-- Leave workspace modal -->
 <div class="modal-overlay" id="leave-ws-modal">
   <div class="modal">
@@ -1152,33 +1801,11 @@
   </div>
 </div>
 
-<!-- Create organization modal -->
-<div class="modal-overlay" id="create-org-modal">
-  <div class="modal" id="create-org-modal-inner">
-    <div id="create-org-form">
-      <h3>Create a new organization</h3>
-      <p class="sub">You'll be the Owner. Billing and the member directory live at the organization level.</p>
-      <div class="field" style="margin-bottom:4px;">
-        <label>Organization name</label>
-        <input type="text" id="create-org-name" placeholder="e.g. GrowthLoop Media" autocomplete="off" maxlength="40">
-      </div>
-      <div class="modal-actions">
-        <button class="btn-secondary" id="create-org-cancel">Cancel</button>
-        <button class="btn-primary" id="create-org-confirm" disabled>Create organization</button>
-      </div>
-    </div>
-    <div class="ws-creating" id="create-org-loading" style="display:none;">
-      <div class="ws-spinner"></div>
-      <p>Creating your organization…</p>
-    </div>
-  </div>
-</div>
-
 <!-- Permissions info modal -->
 <div class="modal-overlay" id="perm-modal">
   <div class="modal" style="max-width:560px;">
     <h3>What can each role do?</h3>
-    <p class="sub">Roles are scoped to this workspace only.</p>
+    <p class="sub">Roles are assigned at the organization level and apply across every workspace in it.</p>
     <div style="max-height:360px;overflow-y:auto;">
     <table class="perm-table">
       <thead><tr><th>Area</th><th>Owner</th><th>Admin</th><th>Editor</th><th>Viewer</th></tr></thead>
@@ -1275,6 +1902,44 @@
   </div>
 </div>
 
+<!-- Platform connect / reconnect modal -->
+<div class="modal-overlay" id="platform-connect-modal">
+  <div class="modal" style="max-width:460px;">
+    <button class="modal-x-btn" id="pc-close-btn" title="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="pc-icon-wrap"><div class="pc-icon" id="pc-icon"></div></div>
+
+    <div id="pc-step-choose">
+      <h3 style="text-align:center;" id="pc-choose-title">Reconnect</h3>
+      <p class="sub" style="text-align:center;">Why do you want to reconnect?</p>
+      <button class="pc-option-card" data-pc-choice="refresh">
+        <div class="pc-option-title" id="pc-refresh-title">Refresh connection</div>
+        <div class="pc-option-sub" id="pc-refresh-sub">Refresh all entities that are under this connection.</div>
+      </button>
+      <button class="pc-option-card" data-pc-choice="different">
+        <div class="pc-option-title">Connect a different account</div>
+        <div class="pc-option-sub" id="pc-different-sub">Switch to a different account or business.</div>
+      </button>
+    </div>
+
+    <div id="pc-step-form" style="display:none;">
+      <h3 style="text-align:center;" id="pc-form-title">Connect a different account</h3>
+      <p class="sub" style="text-align:center;" id="pc-form-sub">Enter your account details to continue.</p>
+      <div class="field">
+        <label id="pc-field1-label">Business Manager ID</label>
+        <input type="text" id="pc-field1-input" placeholder="e.g. 123456789012345" autocomplete="off">
+      </div>
+      <div class="field" style="margin-bottom:4px;">
+        <label>Account email</label>
+        <input type="email" id="pc-field2-input" placeholder="you@example.com" autocomplete="off">
+      </div>
+      <button class="btn-primary" id="pc-continue-btn" style="width:100%;justify-content:center;margin-top:14px;" disabled>Continue to <span id="pc-continue-plat-name"></span> &#8594;</button>
+      <div id="pc-back-wrap" style="text-align:center;margin-top:14px;"><button class="btn-text" id="pc-back-btn" style="color:var(--text-muted);">&#8592; Back</button></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
@@ -1301,21 +1966,21 @@
     organizations: [
       {
         id:'org1', name:'Shiprocket', color:'#a855f7',
-        plan:{tier:'Growth', seats:6},
+        plan:{tier:'Growth', seats:6}, createdAt:'Sep 20, 2026, 10:15 AM',
         members:[
-          {id:'ou1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this organization', initials:'MG', isSelf:true},
-          {id:'ou2', name:'Priya Sharma', email:'priya@shiprocket.com', role:'Member', joined:'Oct 14, 2026', initials:'PS'},
-          {id:'ou3', name:'Rahul Verma', email:'rahul@shiprocket.com', role:'Member', joined:'Nov 2, 2026', initials:'RV'},
-          {id:'ou4', name:'Ananya Singh', email:'ananya@shiprocket.com', role:'Member', joined:'Nov 20, 2026', initials:'AS'}
+          {id:'ou1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'Sep 20, 2026, 10:15 AM', initials:'MG', isSelf:true},
+          {id:'ou2', name:'Priya Sharma', email:'priya@shiprocket.com', role:'Admin', joined:'Oct 14, 2026, 11:42 AM', initials:'PS'},
+          {id:'ou3', name:'Rahul Verma', email:'rahul@shiprocket.com', role:'Editor', joined:'Nov 2, 2026, 4:05 PM', initials:'RV'},
+          {id:'ou4', name:'Ananya Singh', email:'ananya@shiprocket.com', role:'Viewer', joined:'Nov 20, 2026, 9:30 AM', initials:'AS'}
         ],
         workspaces: [
           {
             id:'ws1', name:'Nike India', domain:'nikeindia.com', color:'#a855f7', hasActivity:true,
             members:[
-              {id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this workspace', initials:'MG', isSelf:true},
-              {id:'u2', name:'Priya Sharma', email:'priya@shiprocket.com', role:'Admin', joined:'Oct 14, 2026', initials:'PS'},
-              {id:'u3', name:'Rahul Verma', email:'rahul@shiprocket.com', role:'Editor', joined:'Nov 2, 2026', initials:'RV'},
-              {id:'u4', name:'Ananya Singh', email:'ananya@shiprocket.com', role:'Viewer', joined:'Nov 20, 2026', initials:'AS'}
+              {id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', joined:'You created this workspace', initials:'MG', isSelf:true},
+              {id:'u2', name:'Priya Sharma', email:'priya@shiprocket.com', joined:'Oct 14, 2026', initials:'PS'},
+              {id:'u3', name:'Rahul Verma', email:'rahul@shiprocket.com', joined:'Nov 2, 2026', initials:'RV'},
+              {id:'u4', name:'Ananya Singh', email:'ananya@shiprocket.com', joined:'Nov 20, 2026', initials:'AS'}
             ],
             invites:[],
             accounts:{meta:['Meta Ads Main'], metaPixel:['Main Pixel'], fbPage:['Official Facebook Page'], igPage:[], google:['Google Search','Performance Max'], googleMerchant:[], googleTagManager:[], shopify:['Primary Store']}
@@ -1323,7 +1988,7 @@
           {
             id:'ws2', name:'Puma Global', domain:'puma.com', color:'#ec4899', hasActivity:false,
             members:[
-              {id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this workspace', initials:'MG', isSelf:true}
+              {id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', joined:'You created this workspace', initials:'MG', isSelf:true}
             ],
             invites:[],
             accounts:{meta:[], metaPixel:[], fbPage:[], igPage:[], google:[], googleMerchant:[], googleTagManager:[], shopify:[]}
@@ -1332,23 +1997,26 @@
       },
       {
         id:'org2', name:'GrowthLoop Media', color:'#3b82f6',
-        plan:{tier:'Starter', seats:3},
+        plan:{tier:'Starter', seats:3}, createdAt:'Aug 25, 2026, 9:00 AM',
         members:[
-          {id:'ou1', name:'Kabir Shah', email:'kabir@growthloop.com', role:'Owner', joined:'Sep 2, 2026', initials:'KS'},
-          {id:'ou2', name:'Manav Garg', email:'manav@shiprocket.com', role:'Member', joined:'Sep 8, 2026', initials:'MG', isSelf:true}
+          {id:'ou1', name:'Kabir Shah', email:'kabir@growthloop.com', role:'Owner', joined:'Aug 25, 2026, 9:00 AM', initials:'KS'},
+          {id:'ou2', name:'Manav Garg', email:'manav@shiprocket.com', role:'Editor', joined:'Sep 8, 2026, 2:18 PM', initials:'MG', isSelf:true}
         ],
         workspaces: [
           {
             id:'ws3', name:'Boat Lifestyle', domain:'boat-lifestyle.com', color:'#3b82f6', hasActivity:true,
             members:[
-              {id:'u1', name:'Kabir Shah', email:'kabir@growthloop.com', role:'Owner', joined:'You created this workspace', initials:'KS'},
-              {id:'u2', name:'Manav Garg', email:'manav@shiprocket.com', role:'Editor', joined:'Sep 8, 2026', initials:'MG', isSelf:true}
+              {id:'u1', name:'Kabir Shah', email:'kabir@growthloop.com', joined:'You created this workspace', initials:'KS'},
+              {id:'u2', name:'Manav Garg', email:'manav@shiprocket.com', joined:'Sep 8, 2026', initials:'MG', isSelf:true}
             ],
             invites:[],
             accounts:{meta:['Meta Ads Main'], metaPixel:[], fbPage:[], igPage:[], google:[], googleMerchant:[], googleTagManager:[], shopify:['Primary Store']}
           }
         ]
       }
+    ],
+    pendingOrgInvites: [
+      {id:'pi1', orgName:'Acme Brands', color:'#f59e0b', role:'Editor', inviterName:'Divya Rao'}
     ]
   };
 
@@ -1373,13 +2041,13 @@
             seen[m.email.toLowerCase()] = true;
             orgMembers.push({
               id:'ou'+(orgMembers.length+1), name:m.name, email:m.email,
-              role: m.isSelf ? 'Owner' : 'Member', joined:m.joined, initials:m.initials, isSelf:!!m.isSelf
+              role: m.isSelf ? 'Owner' : 'Editor', joined:m.joined, initials:m.initials, isSelf:!!m.isSelf
             });
           });
         });
         s = {
           activeOrgId:'org1', activeId: s.activeId,
-          organizations:[{id:'org1', name:'Shiprocket', color:'#a855f7', plan:{tier:'Growth', seats:Math.max(6, orgMembers.length)}, members:orgMembers, workspaces:s.workspaces}]
+          organizations:[{id:'org1', name:'Shiprocket', color:'#a855f7', plan:{tier:'Growth', seats:Math.max(6, orgMembers.length)}, createdAt:nowTimestamp(), members:orgMembers, workspaces:s.workspaces}]
         };
       } else {
         s = JSON.parse(JSON.stringify(defaultAppState));
@@ -1387,6 +2055,7 @@
     }
     // Back-fill fields added after some browsers already saved an older shape of this state.
     if(!s.activeOrgId) s.activeOrgId = s.organizations[0].id;
+    if(!s.pendingOrgInvites) s.pendingOrgInvites = [];
     s.organizations.forEach(function(org){
       if(!org.members) org.members = [];
       if(!org.plan) org.plan = {tier:'Growth', seats:Math.max(6, org.members.length)};
@@ -1414,12 +2083,13 @@
   var state = getActiveWorkspace();
 
   var PERMS = {
-    Owner:  {billing:true,  rulesAlerts:true,  createLaunch:true,  viewInsights:true,  manageMembers:true,  manageAccounts:true},
-    Admin:  {billing:false, rulesAlerts:true,  createLaunch:true,  viewInsights:true,  manageMembers:true,  manageAccounts:true},
-    Editor: {billing:false, rulesAlerts:false, createLaunch:true,  viewInsights:true,  manageMembers:false, manageAccounts:false},
-    Viewer: {billing:false, rulesAlerts:false, createLaunch:false, viewInsights:true,  manageMembers:false, manageAccounts:false}
+    Owner:  {billing:true,  rulesAlerts:true,  createLaunch:true,  viewInsights:true,  manageMembers:true,  manageAccounts:true,  manageWorkspaces:true},
+    Admin:  {billing:false, rulesAlerts:true,  createLaunch:true,  viewInsights:true,  manageMembers:true,  manageAccounts:true,  manageWorkspaces:true},
+    Editor: {billing:false, rulesAlerts:false, createLaunch:true,  viewInsights:true,  manageMembers:false, manageAccounts:false, manageWorkspaces:false},
+    Viewer: {billing:false, rulesAlerts:false, createLaunch:false, viewInsights:true,  manageMembers:false, manageAccounts:false, manageWorkspaces:false}
   };
-  var PERM_LABEL = {billing:'Owners', rulesAlerts:'Owners & Admins', createLaunch:'Owners, Admins & Editors', viewInsights:'everyone', manageAccounts:'Owners & Admins'};
+  var PERM_LABEL = {billing:'Owners', rulesAlerts:'Owners & Admins', createLaunch:'Owners, Admins & Editors', viewInsights:'everyone', manageAccounts:'Owners & Admins', manageWorkspaces:'Owners & Admins'};
+  var MAX_WORKSPACES = 3;
 
   var PLATFORMS = [
     {
@@ -1464,20 +2134,17 @@
   var viewingAsRole = (function(){
     try{ return localStorage.getItem('fastrr_view_as_role') || 'Owner'; }catch(e){ return 'Owner'; }
   })();
-  var viewingAsOrgRole = (function(){
-    try{ return localStorage.getItem('fastrr_view_as_org_role') || 'Owner'; }catch(e){ return 'Owner'; }
-  })();
 
   function can(key){ return !!(PERMS[viewingAsRole] && PERMS[viewingAsRole][key]); }
-  function canOrg(){ return viewingAsOrgRole === 'Owner'; }
 
   function getSelfOrgMember(org){
-    var realSelf = org.members.find(function(m){ return m.isSelf; });
-    var selfName = realSelf ? realSelf.name : null;
-    var candidates = org.members.filter(function(m){
-      return m.isSelf || (selfName && m.name === selfName);
-    });
-    return candidates.find(function(m){ return m.role === viewingAsOrgRole; }) || realSelf;
+    return org.members.find(function(m){ return m.isSelf; });
+  }
+
+  // A workspace member's role now always comes from their organization membership.
+  function orgRoleFor(email){
+    var om = getActiveOrg().members.find(function(m){ return m.email.toLowerCase() === email.toLowerCase(); });
+    return om ? om.role : 'Viewer';
   }
 
   function applyNavGating(){
@@ -1513,52 +2180,28 @@
     return 'role-'+role.toLowerCase();
   }
 
+  function formatTimestamp(d){
+    return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) +
+      ', ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+  }
+  function nowTimestamp(){
+    return formatTimestamp(new Date());
+  }
+
   var ROLE_RANK = {Owner:0, Admin:1, Editor:2, Viewer:3};
+  function rankOf(role){ return ROLE_RANK.hasOwnProperty(role) ? ROLE_RANK[role] : 9; }
   function renderMembers(){
     var tbody = document.getElementById('members-tbody');
     document.getElementById('members-count').textContent = '(' + state.members.length + ')';
     var manage = can('manageMembers');
-    var sortedMembers = state.members.slice().sort(function(a,b){ return ROLE_RANK[a.role] - ROLE_RANK[b.role]; });
+    var sortedMembers = state.members.slice().sort(function(a,b){ return rankOf(orgRoleFor(a.email)) - rankOf(orgRoleFor(b.email)); });
     tbody.innerHTML = sortedMembers.map(function(m){
-      var roleCell;
-      if(m.role === 'Owner'){
-        roleCell =
-          '<span class="role-badge role-owner">'+
-            '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20l-2-9-5 4-3-7-3 7-5-4z"/></svg>'+
-            'Owner'+
-          '</span>';
-      } else if(!manage){
-        roleCell = '<span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span>';
-      } else {
-        roleCell =
-          '<div class="role-dd">'+
-            '<button class="role-dd-trigger" data-open-menu="'+m.id+'">'+
-              '<span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span>'+
-              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>'+
-            '</button>'+
-            '<div class="role-menu'+(openMenuId===m.id?' open':'')+'" id="menu-'+m.id+'">'+
-              '<div class="role-menu-label">Change role</div>'+
-              ROLES.filter(function(r){return r!==m.role;}).map(function(r){
-                return '<div class="role-menu-item" data-role-change="'+m.id+'" data-new-role="'+r+'">'+
-                  '<span>'+r+'<span class="desc">'+ROLE_DESC[r]+'</span></span>'+
-                '</div>';
-              }).join('')+
-              (viewingAsRole === 'Owner'
-                ? '<div class="role-menu-divider"></div>'+
-                  '<div class="role-menu-item transfer-owner-item" data-transfer="'+m.id+'">'+
-                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20l-2-9-5 4-3-7-3 7-5-4z"/></svg>'+
-                    '<span>Transfer ownership</span>'+
-                  '</div>'
-                : '')+
-              '<div class="role-menu-divider"></div>'+
-              '<div class="role-menu-item danger" data-remove="'+m.id+'">Remove from workspace</div>'+
-            '</div>'+
-          '</div>';
+      var actionCell = '';
+      if(m.isSelf){
+        actionCell = '<button class="btn-text" data-leave="'+m.id+'">Leave workspace</button>';
+      } else if(manage && orgRoleFor(m.email) !== 'Owner'){
+        actionCell = '<button class="btn-danger-text" data-remove="'+m.id+'">Remove from workspace</button>';
       }
-
-      var actionCell = m.isSelf
-        ? '<button class="btn-text" data-leave="'+m.id+'">Leave workspace</button>'
-        : '';
 
       return (
         '<tr>'+
@@ -1567,7 +2210,6 @@
             '<div><div class="m-name">'+esc(m.name)+(m.isSelf?' <span style="color:var(--text-muted);font-weight:400;font-size:12px;">(you)</span>':'')+'</div>'+
             '<div class="m-email">'+esc(m.email)+'</div></div>'+
           '</div></td>'+
-          '<td>'+roleCell+'</td>'+
           '<td class="muted-cell">'+esc(m.joined)+'</td>'+
           '<td style="text-align:right;">'+actionCell+'</td>'+
         '</tr>'
@@ -1582,11 +2224,10 @@
       body.innerHTML = '<div class="empty-state">No pending invites. Invited members will appear here until they accept.</div>';
       return;
     }
-    body.innerHTML = '<table><thead><tr><th>Email</th><th>Role</th><th>Invited</th><th></th></tr></thead><tbody>' +
+    body.innerHTML = '<table><thead><tr><th>Email</th><th>Invited</th><th></th></tr></thead><tbody>' +
       state.invites.map(function(inv){
         return '<tr>'+
           '<td>'+esc(inv.email)+'</td>'+
-          '<td><span class="role-badge '+roleBadgeClass(inv.role)+'">'+esc(inv.role)+'</span></td>'+
           '<td class="muted-cell">'+esc(inv.invited)+'</td>'+
           '<td style="text-align:right;white-space:nowrap;">'+
             '<button class="btn-text" style="margin-right:14px;" data-preview-invite="'+inv.id+'">Preview as invitee</button>'+
@@ -1597,54 +2238,78 @@
       '</tbody></table>';
   }
 
-  function renderInviteBell(){
-    var badge = document.getElementById('invite-bell-badge');
-    var count = state.invites.length;
-    badge.style.display = count > 0 ? 'flex' : 'none';
-    badge.textContent = count;
-    var list = document.getElementById('invite-bell-list');
-    if(count === 0){
-      list.innerHTML = '<div class="invite-bell-empty">No invitations waiting on ' + esc(state.name) + '.</div>';
+  function renderOrgInviteBell(){
+    var invites = appState.pendingOrgInvites || [];
+    var badge = document.getElementById('org-invite-bell-badge');
+    badge.style.display = invites.length > 0 ? 'flex' : 'none';
+    badge.textContent = invites.length;
+    var list = document.getElementById('org-invite-bell-list');
+    if(invites.length === 0){
+      list.innerHTML = '<div class="org-invite-empty">No organization invitations.</div>';
       return;
     }
-    list.innerHTML = state.invites.map(function(inv){
-      return '<div class="invite-bell-row" data-view-invite="'+inv.id+'">'+
-        '<div class="invite-bell-info">'+
-          '<div class="invite-bell-email">'+esc(inv.email)+'</div>'+
-          '<div class="invite-bell-meta">Invited as '+esc(inv.role)+' to '+esc(state.name)+'</div>'+
+    list.innerHTML = invites.map(function(inv){
+      return '<div class="org-invite-row">'+
+        '<div class="org-invite-bubble" style="background:'+inv.color+'">'+esc(inv.orgName.charAt(0).toUpperCase())+'</div>'+
+        '<div class="org-invite-info">'+
+          '<div class="org-invite-org-name">'+esc(inv.orgName)+'</div>'+
+          '<div class="org-invite-meta">'+esc(inv.inviterName)+' invited you as '+esc(inv.role)+'</div>'+
         '</div>'+
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="flex:0 0 auto;color:var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>'+
+        '<div class="org-invite-actions">'+
+          '<button class="org-invite-accept-btn" data-accept-org-invite="'+inv.id+'" title="Accept">'+
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'+
+          '</button>'+
+          '<button class="org-invite-decline-btn" data-decline-org-invite="'+inv.id+'" title="Decline">'+
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'+
+          '</button>'+
+        '</div>'+
       '</div>';
     }).join('');
   }
-
-  document.getElementById('invite-bell-btn').addEventListener('click', function(e){
+  document.getElementById('org-invite-bell-btn').addEventListener('click', function(e){
     e.stopPropagation();
-    document.getElementById('invite-bell-popover').classList.toggle('open');
+    document.getElementById('org-invite-bell-panel').classList.toggle('open');
   });
-  document.addEventListener('click', function(e){
-    var pop = document.getElementById('invite-bell-popover');
-    var btn = document.getElementById('invite-bell-btn');
-    if(pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)){
-      pop.classList.remove('open');
+  document.getElementById('org-invite-bell-list').addEventListener('click', function(e){
+    var acceptBtn = e.target.closest('[data-accept-org-invite]');
+    var declineBtn = e.target.closest('[data-decline-org-invite]');
+    if(acceptBtn){
+      var id = acceptBtn.getAttribute('data-accept-org-invite');
+      var invite = appState.pendingOrgInvites.find(function(i){return i.id===id;});
+      if(!invite) return;
+      var newOrgId = 'org'+Date.now();
+      var newWsId = 'ws'+Date.now();
+      appState.organizations.push({
+        id:newOrgId, name:invite.orgName, color:invite.color,
+        plan:{tier:'Starter', seats:3}, createdAt:nowTimestamp(),
+        members:[{id:'ou1', name:'Manav Garg', email:'manav@shiprocket.com', role:invite.role, joined:nowTimestamp(), initials:'MG', isSelf:true}],
+        workspaces:[{id:newWsId, name:'Main', domain:'', color:invite.color, hasActivity:false, members:[{id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', joined:nowTimestamp(), initials:'MG', isSelf:true}], invites:[], accounts:emptyAccounts()}]
+      });
+      appState.pendingOrgInvites = appState.pendingOrgInvites.filter(function(i){return i.id!==id;});
+      appState.activeOrgId = newOrgId;
+      appState.activeId = newWsId;
+      state = getActiveWorkspace();
+      document.getElementById('org-popover').classList.remove('open');
+      saveState();
+      render();
+      showToast('Joined ' + invite.orgName + '.');
+    } else if(declineBtn){
+      var did = declineBtn.getAttribute('data-decline-org-invite');
+      var dInvite = appState.pendingOrgInvites.find(function(i){return i.id===did;});
+      appState.pendingOrgInvites = appState.pendingOrgInvites.filter(function(i){return i.id!==did;});
+      saveState();
+      renderOrgInviteBell();
+      if(dInvite) showToast('Declined invitation to ' + dInvite.orgName + '.');
     }
-  });
-  document.getElementById('invite-bell-list').addEventListener('click', function(e){
-    var row = e.target.closest('[data-view-invite]');
-    if(!row) return;
-    previewInviteId = row.getAttribute('data-view-invite');
-    document.getElementById('invite-bell-popover').classList.remove('open');
-    location.hash = 'accept-invite';
   });
 
   function render(){
     renderOrgSwitcher();
-    renderWsSwitcher();
+    renderOrgInviteBell();
     updateWsNameText();
     renderHome();
     renderMembers();
     renderInvites();
-    renderInviteBell();
     renderAccounts();
     renderOrg();
     applyMembersGating();
@@ -1653,7 +2318,7 @@
 
   function updateWsNameText(){
     var ws = getActiveWorkspace();
-    ['ws-name-home','ws-name-members','ws-name-invite-modal','ws-name-transfer-modal'].forEach(function(id){
+    ['ws-name-home','ws-name-members','ws-name-invite-modal'].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.textContent = ws.name;
     });
@@ -1666,13 +2331,148 @@
     return platformOpenState.hasOwnProperty(platKey) ? platformOpenState[platKey] : defaultOpen;
   }
 
+  // ---- platform connect / reconnect modal ----
+  var PLAT_CONNECT_FIELD1 = {
+    meta: {label:'Business Manager ID', placeholder:'e.g. 123456789012345'},
+    google: {label:'Google Ads Customer ID', placeholder:'e.g. 123-456-7890'},
+    shopify: {label:'Shopify store domain', placeholder:'e.g. yourstore.myshopify.com'}
+  };
+  var pcState = {platKey:null, fromChoose:false};
+  function getPlat(key){
+    return PLATFORMS.filter(function(p){ return p.key === key; })[0];
+  }
+  function pcShowChoose(){
+    document.getElementById('pc-step-choose').style.display = '';
+    document.getElementById('pc-step-form').style.display = 'none';
+  }
+  function pcShowForm(title, sub){
+    document.getElementById('pc-form-title').textContent = title;
+    document.getElementById('pc-form-sub').textContent = sub;
+    document.getElementById('pc-back-wrap').style.display = pcState.fromChoose ? '' : 'none';
+    document.getElementById('pc-step-choose').style.display = 'none';
+    document.getElementById('pc-step-form').style.display = '';
+  }
+  function openPlatformConnectModal(platKey, mode){
+    var plat = getPlat(platKey);
+    pcState = {platKey: platKey, fromChoose: mode === 'reconnect'};
+    var iconEl = document.getElementById('pc-icon');
+    iconEl.innerHTML = plat.icon;
+    iconEl.style.background = plat.bg;
+    iconEl.style.color = plat.color;
+    var f1 = PLAT_CONNECT_FIELD1[platKey] || {label:'Account ID', placeholder:''};
+    document.getElementById('pc-field1-label').textContent = f1.label;
+    document.getElementById('pc-field1-input').placeholder = f1.placeholder;
+    document.getElementById('pc-field1-input').value = '';
+    document.getElementById('pc-field2-input').value = '';
+    document.getElementById('pc-continue-btn').disabled = true;
+    document.getElementById('pc-continue-plat-name').textContent = plat.name;
+    if(mode === 'reconnect'){
+      document.getElementById('pc-choose-title').textContent = 'Reconnect ' + plat.name;
+      document.getElementById('pc-refresh-title').textContent = 'Refresh ' + plat.name + ' connection';
+      document.getElementById('pc-refresh-sub').textContent = 'Refresh all entities that are under your ' + plat.name + ' connection.';
+      document.getElementById('pc-different-sub').textContent = 'Switch to a different ' + plat.name + ' account or business.';
+      pcShowChoose();
+    } else {
+      pcShowForm('Connect ' + plat.name, 'Enter your ' + plat.name + ' account details to continue.');
+    }
+    document.getElementById('platform-connect-modal').classList.add('open');
+  }
+  document.getElementById('pc-close-btn').addEventListener('click', function(){
+    document.getElementById('platform-connect-modal').classList.remove('open');
+  });
+  document.getElementById('pc-step-choose').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-pc-choice]');
+    if(!btn) return;
+    var plat = getPlat(pcState.platKey);
+    if(btn.getAttribute('data-pc-choice') === 'refresh'){
+      document.getElementById('platform-connect-modal').classList.remove('open');
+      showToast('Refreshed ' + plat.name + ' connection.');
+      return;
+    }
+    pcShowForm('Connect a different account', 'Enter your ' + plat.name + ' account details to continue.');
+  });
+  document.getElementById('pc-back-btn').addEventListener('click', function(){
+    pcShowChoose();
+  });
+  function pcUpdateContinueState(){
+    var f1 = document.getElementById('pc-field1-input').value.trim();
+    var f2 = document.getElementById('pc-field2-input').value.trim();
+    document.getElementById('pc-continue-btn').disabled = !(f1 && f2);
+  }
+  document.getElementById('pc-field1-input').addEventListener('input', pcUpdateContinueState);
+  document.getElementById('pc-field2-input').addEventListener('input', pcUpdateContinueState);
+  document.getElementById('pc-continue-btn').addEventListener('click', function(){
+    var plat = getPlat(pcState.platKey);
+    var sub = plat.subs[0];
+    var accs = state.accounts[sub.key] || (state.accounts[sub.key] = []);
+    var pool = MOCK_ACCOUNT_POOLS[sub.key] || [];
+    var next = pool.filter(function(p){ return accs.indexOf(p) === -1; })[0];
+    document.getElementById('platform-connect-modal').classList.remove('open');
+    if(next && accs.length < sub.limit){
+      accs.push(next);
+      saveState();
+      platformOpenState[plat.key] = true;
+      renderAccounts();
+      showToast('Connected ' + plat.name + '.');
+    } else {
+      showToast('Connected ' + plat.name + ' — no more mock accounts left to add.');
+    }
+  });
+
+  function renderWsMgmtSidebar(){
+    var org = getActiveOrg();
+    document.getElementById('ws-mgmt-count').textContent = org.workspaces.length;
+    document.getElementById('ws-mgmt-list').innerHTML = org.workspaces.map(function(w){
+      var active = w.id === appState.activeId;
+      var logoUrl = brandLogoUrl(w.domain);
+      var pillsHtml = PLATFORMS.map(function(plat){
+        var connected = isPlatformConnected(w, plat);
+        return '<span class="ws-mgmt-pill'+(connected?' connected':'')+'">'+esc(plat.name.replace(' Ads',''))+'</span>';
+      }).join('');
+      return '<button class="ws-mgmt-card'+(active?' active':'')+'" data-ws-mgmt-switch="'+w.id+'">'+
+        '<div class="ws-mgmt-card-top">'+
+          '<div class="ws-mgmt-card-avatar-wrap">'+
+            '<div class="ws-mgmt-card-avatar-fallback" style="background:'+w.color+'">'+esc(w.name.charAt(0).toUpperCase())+'</div>'+
+            (logoUrl ? '<img class="ws-mgmt-card-avatar-img" data-ws-mgmt-logo="'+w.id+'" alt="" style="display:none;">' : '')+
+          '</div>'+
+          '<div class="ws-mgmt-card-info">'+
+            '<div class="ws-mgmt-card-name">'+esc(w.name)+'</div>'+
+            '<div class="ws-mgmt-card-domain">'+esc(w.domain||'')+'</div>'+
+            '<div class="ws-mgmt-card-status'+(w.hasActivity?' is-active':'')+'"><span class="dot"></span>'+(w.hasActivity?'Active':'Inactive')+'</div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="ws-mgmt-pills">'+pillsHtml+'</div>'+
+      '</button>';
+    }).join('');
+    org.workspaces.forEach(function(w){
+      var img = document.querySelector('[data-ws-mgmt-logo="'+w.id+'"]');
+      if(img) applyWsLogoImg(img, w.domain);
+    });
+    var wsManage = can('manageWorkspaces');
+    var wsAtLimit = org.workspaces.length >= MAX_WORKSPACES;
+    document.getElementById('ws-mgmt-add-btn').style.display = (wsManage && !wsAtLimit) ? '' : 'none';
+    document.getElementById('ws-mgmt-limit-msg').style.display = (wsManage && wsAtLimit) ? '' : 'none';
+  }
+  document.getElementById('ws-mgmt-list').addEventListener('click', function(e){
+    var card = e.target.closest('[data-ws-mgmt-switch]');
+    if(!card) return;
+    switchWorkspaceNew(card.getAttribute('data-ws-mgmt-switch'));
+  });
+  document.getElementById('ws-mgmt-add-btn').addEventListener('click', function(){
+    resetCreateWsModal();
+    document.getElementById('create-ws-modal').classList.add('open');
+    document.getElementById('create-ws-name').focus();
+  });
+
   function renderAccounts(){
+    renderWsMgmtSidebar();
     var ws = getActiveWorkspace();
     var manage = can('manageAccounts');
 
     var bubble = document.getElementById('accounts-ws-bubble');
     bubble.textContent = ws.name.charAt(0).toUpperCase();
     bubble.style.background = ws.color;
+    applyWsLogoImg(document.getElementById('accounts-ws-logo-img'), ws.domain);
     document.getElementById('accounts-ws-name').textContent = ws.name;
     document.getElementById('accounts-ws-domain-text').textContent = ws.domain || '';
     document.getElementById('accounts-ws-domain-link').href = ws.domain ? 'https://' + ws.domain : '#';
@@ -1728,7 +2528,7 @@
             (manage && !connected ? '<button class="plat-connect-btn" data-connect-plat="'+plat.key+'">Connect</button>' : '')+
             '<button class="plat-toggle'+(open?'':' closed')+'" data-toggle-plat="'+plat.key+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>'+
           '</div>'+
-          '<div class="plat-body'+(open?'':' hidden')+'">'+subsHtml+'</div>'+
+          '<div class="plat-body'+(open?'':' hidden')+(connected?'':' plat-body-disabled')+'">'+subsHtml+'</div>'+
         '</div>'
       );
     }).join('');
@@ -1758,50 +2558,20 @@
 
   // ---- event delegation on the members table ----
   document.getElementById('members-tbody').addEventListener('click', function(e){
-    var openTrigger = e.target.closest('[data-open-menu]');
-    if(openTrigger){
-      var id = openTrigger.getAttribute('data-open-menu');
-      openMenuId = (openMenuId === id) ? null : id;
-      renderMembers();
-      return;
-    }
-    var roleChange = e.target.closest('[data-role-change]');
-    if(roleChange){
-      var mid = roleChange.getAttribute('data-role-change');
-      var newRole = roleChange.getAttribute('data-new-role');
-      var member = state.members.find(function(m){return m.id===mid;});
-      if(member){
-        member.role = newRole;
-        openMenuId = null;
-        saveState();
-        render();
-        showToast(member.name + '’s role changed to ' + newRole + '.');
-      }
-      return;
-    }
     var removeTrigger = e.target.closest('[data-remove]');
     if(removeTrigger){
       pendingRemoveId = removeTrigger.getAttribute('data-remove');
-      openMenuId = null;
-      renderMembers();
       var m = state.members.find(function(x){return x.id===pendingRemoveId;});
       document.getElementById('remove-copy').textContent = 'Remove ' + (m?m.name:'this member') + ' from the ' + state.name + ' workspace? They’ll lose access immediately.';
       document.getElementById('remove-modal').classList.add('open');
-      return;
-    }
-    var transferTrigger = e.target.closest('[data-transfer]');
-    if(transferTrigger){
-      openMenuId = null;
-      renderMembers();
-      openTransferModal(transferTrigger.getAttribute('data-transfer'));
       return;
     }
     var leaveTrigger = e.target.closest('[data-leave]');
     if(leaveTrigger){
       var leavingMember = state.members.find(function(x){return x.id===leaveTrigger.getAttribute('data-leave');});
       if(!leavingMember) return;
-      if(leavingMember.role === 'Owner'){
-        showToast('Transfer ownership before you can leave this workspace.');
+      if(orgRoleFor(leavingMember.email) === 'Owner'){
+        showToast('Transfer organization ownership before you can leave this workspace.');
         return;
       }
       pendingLeaveId = leavingMember.id;
@@ -1809,32 +2579,6 @@
       document.getElementById('leave-ws-modal').classList.add('open');
       return;
     }
-  });
-
-  // ---- transfer ownership modal (target is the member whose dropdown was clicked) ----
-  function openTransferModal(newOwnerId){
-    var newOwner = state.members.find(function(m){return m.id===newOwnerId;});
-    if(!newOwner) return;
-    document.getElementById('transfer-modal').dataset.newOwnerId = newOwnerId;
-    document.getElementById('transfer-target-name').textContent = newOwner.name;
-    document.getElementById('transfer-modal').classList.add('open');
-  }
-
-  document.getElementById('transfer-cancel').addEventListener('click', function(){
-    document.getElementById('transfer-modal').classList.remove('open');
-  });
-
-  document.getElementById('transfer-confirm').addEventListener('click', function(){
-    var newOwnerId = document.getElementById('transfer-modal').dataset.newOwnerId;
-    var owner = state.members.find(function(m){return m.role==='Owner';});
-    var newOwner = state.members.find(function(m){return m.id===newOwnerId;});
-    if(!owner || !newOwner) return;
-    owner.role = 'Admin';
-    newOwner.role = 'Owner';
-    saveState();
-    render();
-    document.getElementById('transfer-modal').classList.remove('open');
-    showToast('Ownership transferred to ' + newOwner.name + '. ' + (owner.isSelf ? 'You are now an Admin.' : owner.name + ' is now an Admin.'));
   });
 
   // ---- leave workspace ----
@@ -1876,7 +2620,7 @@
   document.addEventListener('click', function(e){
     if(openMenuId && !e.target.closest('.role-dd')){
       openMenuId = null;
-      renderMembers();
+      renderOrg();
     }
   });
 
@@ -1910,7 +2654,6 @@
   });
 
   // ---- invite modal ----
-  var selectedInviteRole = 'Admin';
   function setInviteTab(which){
     var onExisting = which === 'existing';
     document.getElementById('invite-panel-existing').style.display = onExisting ? 'block' : 'none';
@@ -1940,11 +2683,6 @@
           '<div class="invite-org-name">'+esc(om.name)+'</div>'+
           '<div class="invite-org-email">'+esc(om.email)+'</div>'+
         '</div>'+
-        '<select class="invite-org-role-select" data-role-for="'+om.id+'">'+
-          '<option value="Admin">Admin</option>'+
-          '<option value="Editor" selected>Editor</option>'+
-          '<option value="Viewer">Viewer</option>'+
-        '</select>'+
         '<button class="invite-org-add-btn" data-add-existing="'+om.id+'">Add</button>'+
       '</div>';
     }).join('');
@@ -1955,36 +2693,22 @@
     var omId = btn.getAttribute('data-add-existing');
     var om = getActiveOrg().members.find(function(x){return x.id===omId;});
     if(!om) return;
-    var roleSelect = document.querySelector('.invite-org-role-select[data-role-for="'+omId+'"]');
-    var role = roleSelect ? roleSelect.value : 'Viewer';
-    state.members.push({id:'u'+Date.now(), name:om.name, email:om.email, role:role, joined:'Just now', initials:om.initials});
+    state.members.push({id:'u'+Date.now(), name:om.name, email:om.email, joined:'Just now', initials:om.initials});
     saveState();
     render();
     renderInviteOrgList();
-    showToast(om.name + ' added to ' + state.name + ' as ' + role + '.');
+    showToast(om.name + ' added to ' + state.name + '.');
   });
 
   document.getElementById('invite-btn').addEventListener('click', function(){
     document.getElementById('invite-email').value = '';
     document.getElementById('invite-email-field').classList.remove('invalid');
-    selectedInviteRole = 'Admin';
-    document.querySelectorAll('#invite-role-pick .role-pick-opt').forEach(function(opt){
-      opt.classList.toggle('sel', opt.getAttribute('data-role')==='Admin');
-    });
     setInviteTab('existing');
     renderInviteOrgList();
     document.getElementById('invite-modal').classList.add('open');
   });
   document.getElementById('invite-cancel').addEventListener('click', function(){
     document.getElementById('invite-modal').classList.remove('open');
-  });
-  document.getElementById('invite-role-pick').addEventListener('click', function(e){
-    var opt = e.target.closest('.role-pick-opt');
-    if(!opt) return;
-    selectedInviteRole = opt.getAttribute('data-role');
-    document.querySelectorAll('#invite-role-pick .role-pick-opt').forEach(function(o){
-      o.classList.toggle('sel', o===opt);
-    });
   });
   function isValidEmail(v){
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -2008,7 +2732,7 @@
     state.invites.push({
       id:'inv'+Date.now(),
       email: val,
-      role: selectedInviteRole,
+      role: 'Viewer',
       invited:'Just now'
     });
     saveState();
@@ -2029,31 +2753,125 @@
     document.getElementById('perm-modal').classList.remove('open');
   });
 
-  // ---- organization switcher ----
+  // ---- organization settings modal: tabs + appearance color picker ----
+  document.querySelectorAll('.settings-tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tab = btn.getAttribute('data-settings-tab');
+      document.querySelectorAll('.settings-tab-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.settings-tab-panel').forEach(function(p){ p.classList.toggle('active', p.id === 'settings-tab-' + tab); });
+    });
+  });
+  document.getElementById('org-color-swatches').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-org-color]');
+    if(!btn) return;
+    getActiveOrg().color = btn.getAttribute('data-org-color');
+    saveState();
+    render();
+    showToast('Organization color updated.');
+  });
+  document.getElementById('org-account-name-save').addEventListener('click', function(){
+    var name = document.getElementById('org-account-name-input').value.trim();
+    if(!name) return;
+    getActiveOrg().name = name;
+    saveState();
+    render();
+    showToast('Organization name updated.');
+  });
+  (function(){
+    var saved = 'night';
+    try{ saved = localStorage.getItem('fastrr_theme_pref') || 'night'; }catch(e){}
+    document.querySelectorAll('.theme-toggle-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-theme-pref') === saved);
+    });
+  })();
+  document.getElementById('theme-toggle').addEventListener('click', function(e){
+    var btn = e.target.closest('.theme-toggle-btn');
+    if(!btn) return;
+    var pref = btn.getAttribute('data-theme-pref');
+    try{ localStorage.setItem('fastrr_theme_pref', pref); }catch(e){}
+    document.querySelectorAll('.theme-toggle-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    showToast(pref === 'day' ? 'Day theme selected.' : 'Night theme selected.');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m){ m.classList.remove('open'); });
+  });
+  document.getElementById('settings-search-input').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll('.settings-tab-btn').forEach(function(btn){
+      var match = !q || btn.textContent.toLowerCase().indexOf(q) !== -1;
+      btn.classList.toggle('hidden', !match);
+      if(match) anyVisible = true;
+    });
+    document.getElementById('settings-search-empty').style.display = anyVisible ? 'none' : 'block';
+  });
+
+  // ---- organization + workspace switcher (combined) ----
+  function brandLogoUrl(domain){
+    return domain ? 'https://unavatar.io/' + domain + '?fallback=false' : '';
+  }
+  function applyWsLogoImg(imgEl, domain){
+    var url = brandLogoUrl(domain);
+    imgEl.style.display = 'none';
+    if(url){
+      imgEl.onload = function(){ this.style.display = ''; };
+      imgEl.onerror = function(){ this.style.display = 'none'; };
+      imgEl.src = url;
+    } else {
+      imgEl.removeAttribute('src');
+    }
+  }
+  var GEAR_SVG ='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  var CHECK_SVG = '<svg class="ws-pop-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+
   function renderOrgSwitcher(){
     var activeOrg = getActiveOrg();
-    document.getElementById('account-btn-org-name').textContent = activeOrg.name;
-    document.getElementById('account-btn-org-meta').textContent =
-      activeOrg.members.length + ' member' + (activeOrg.members.length === 1 ? '' : 's');
-    var avatar = document.getElementById('my-avatar');
-    avatar.textContent = activeOrg.name.charAt(0).toUpperCase();
-    avatar.style.background = activeOrg.color;
+    var activeWs = getActiveWorkspace();
+
+    var orgAvatar = document.getElementById('org-switch-avatar');
+    orgAvatar.textContent = activeOrg.name.charAt(0).toUpperCase();
+    orgAvatar.style.background = activeOrg.color;
+    document.getElementById('org-switch-btn').title = 'Organization: ' + activeOrg.name;
+
+    var wsAvatar = document.getElementById('ws-switch-avatar');
+    wsAvatar.textContent = activeWs.name.charAt(0).toUpperCase();
+    wsAvatar.style.background = activeWs.color;
+    document.getElementById('ws-switch-name').textContent = activeWs.name;
+    document.getElementById('ws-switch-btn-new').title = 'Workspace: ' + activeWs.name;
+    applyWsLogoImg(document.getElementById('ws-switch-logo-img'), activeWs.domain);
 
     document.getElementById('account-org-list').innerHTML = appState.organizations.map(function(o){
-      var active = o.id === appState.activeOrgId;
-      return '<div class="ws-pop-row'+(active?' active':'')+'" data-switch-org="'+o.id+'">'+
+      var orgActive = o.id === appState.activeOrgId;
+      return '<div class="ws-pop-row'+(orgActive?' active':'')+'" data-switch-org="'+o.id+'">'+
         '<div class="ws-pop-bubble" style="background:'+o.color+'">'+esc(o.name.charAt(0).toUpperCase())+'</div>'+
         '<div class="ws-pop-info"><div class="ws-pop-name">'+esc(o.name)+'</div><div class="ws-pop-domain">'+o.members.length+' member'+(o.members.length===1?'':'s')+'</div></div>'+
-        (active
-          ? '<svg class="ws-pop-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
-          : '') +
-        '<button class="ws-pop-gear" data-org-row-settings="'+o.id+'" title="'+esc(o.name)+' settings"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>'+
-        '</div>';
+        (orgActive ? CHECK_SVG : '') +
+      '</div>';
     }).join('');
+
+    document.getElementById('ws-popover-list-new').innerHTML = activeOrg.workspaces.map(function(w){
+      var wsActive = w.id === appState.activeId;
+      var logoUrl = brandLogoUrl(w.domain);
+      var logoHtml = '<div class="ws-switch-logo-wrap">'+
+        '<div class="ws-switch-logo-fallback" style="background:'+w.color+'">'+esc(w.name.charAt(0).toUpperCase())+'</div>'+
+        (logoUrl ? '<img class="ws-switch-logo-img" src="'+esc(logoUrl)+'" alt="" onload="this.style.display=\'\'" onerror="this.style.display=\'none\'" style="display:none;">' : '') +
+      '</div>';
+      return '<div class="ws-pop-row'+(wsActive?' active':'')+'" data-switch-ws="'+w.id+'">'+
+        logoHtml+
+        '<div class="ws-pop-info"><div class="ws-pop-name">'+esc(w.name)+'</div><div class="ws-pop-domain">'+esc(w.domain||'')+'</div></div>'+
+        (wsActive ? CHECK_SVG : '') +
+      '</div>';
+    }).join('');
+
+    var orgManage = can('manageWorkspaces');
+    var orgAtLimit = activeOrg.workspaces.length >= MAX_WORKSPACES;
+    document.getElementById('ws-create-btn-new').style.display = (orgManage && !orgAtLimit) ? 'flex' : 'none';
+    document.getElementById('ws-limit-msg').style.display = (orgManage && orgAtLimit) ? '' : 'none';
   }
 
-  function openOrgSettings(id){
-    document.getElementById('account-popover').classList.remove('open');
+  function openOrgSettingsModal(id){
+    document.getElementById('org-popover').classList.remove('open');
     if(id !== appState.activeOrgId){
       appState.activeOrgId = id;
       var org = getActiveOrg();
@@ -2065,11 +2883,20 @@
       saveState();
       render();
     }
-    location.hash = 'organization';
+    renderOrg();
+    document.getElementById('org-account-name-input').value = getActiveOrg().name;
+    document.getElementById('settings-search-input').value = '';
+    document.querySelectorAll('.settings-tab-btn').forEach(function(b){ b.classList.remove('hidden'); });
+    document.getElementById('settings-search-empty').style.display = 'none';
+    document.getElementById('org-settings-modal').classList.add('open');
+  }
+
+  function closeOrgSettingsModal(){
+    document.getElementById('org-settings-modal').classList.remove('open');
   }
 
   function switchOrg(id){
-    document.getElementById('account-popover').classList.remove('open');
+    document.getElementById('org-popover').classList.remove('open');
     if(id === appState.activeOrgId) return;
     appState.activeOrgId = id;
     var org = getActiveOrg();
@@ -2083,111 +2910,135 @@
     showToast('Switched to ' + org.name + '.');
   }
 
-  document.getElementById('account-btn').addEventListener('click', function(e){
+  function switchWorkspaceNew(wsId){
+    document.getElementById('ws-popover-new').classList.remove('open');
+    if(wsId === appState.activeId) return;
+    appState.activeId = wsId;
+    state = getActiveWorkspace();
+    openMenuId = null;
+    platformOpenState = {};
+    openAcctDropdownId = null;
+    saveState();
+    render();
+    showToast('Switched to ' + state.name + '.');
+  }
+
+  // ---- sidebar collapse/expand ----
+  (function(){
+    var sidebarEl = document.querySelector('.sidebar');
+    var collapseBtn = document.querySelector('.collapse-btn');
+    var COLLAPSE_KEY = 'fastrr_sidebar_collapsed';
+    try{
+      if(localStorage.getItem(COLLAPSE_KEY) === '1') sidebarEl.classList.add('collapsed');
+    }catch(e){}
+    collapseBtn.addEventListener('click', function(){
+      sidebarEl.classList.toggle('collapsed');
+      try{ localStorage.setItem(COLLAPSE_KEY, sidebarEl.classList.contains('collapsed') ? '1' : '0'); }catch(e){}
+    });
+  })();
+
+  document.getElementById('org-switch-btn').addEventListener('click', function(e){
     e.stopPropagation();
-    document.getElementById('account-popover').classList.toggle('open');
+    document.getElementById('ws-popover-new').classList.remove('open');
+    document.getElementById('org-invite-bell-panel').classList.remove('open');
+    document.getElementById('org-popover').classList.toggle('open');
+  });
+  document.getElementById('ws-switch-btn-new').addEventListener('click', function(e){
+    e.stopPropagation();
+    document.getElementById('org-popover').classList.remove('open');
+    document.getElementById('ws-popover-new').classList.toggle('open');
   });
   document.addEventListener('click', function(e){
-    var pop = document.getElementById('account-popover');
-    var btn = document.getElementById('account-btn');
-    if(pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)){
-      pop.classList.remove('open');
+    var orgPop = document.getElementById('org-popover');
+    var orgBtn = document.getElementById('org-switch-btn');
+    var invitePanel = document.getElementById('org-invite-bell-panel');
+    var inviteBtn = document.getElementById('org-invite-bell-btn');
+    if(orgPop.classList.contains('open') && !orgPop.contains(e.target) && !orgBtn.contains(e.target) && !invitePanel.contains(e.target) && !inviteBtn.contains(e.target)){
+      orgPop.classList.remove('open');
+    }
+    if(invitePanel.classList.contains('open') && !invitePanel.contains(e.target) && !inviteBtn.contains(e.target)){
+      invitePanel.classList.remove('open');
+    }
+    var wsPop = document.getElementById('ws-popover-new');
+    var wsBtn = document.getElementById('ws-switch-btn-new');
+    if(wsPop.classList.contains('open') && !wsPop.contains(e.target) && !wsBtn.contains(e.target)){
+      wsPop.classList.remove('open');
     }
   });
   document.getElementById('account-org-list').addEventListener('click', function(e){
     var gear = e.target.closest('[data-org-row-settings]');
     if(gear){
       e.stopPropagation();
-      openOrgSettings(gear.getAttribute('data-org-row-settings'));
+      openOrgSettingsModal(gear.getAttribute('data-org-row-settings'));
       return;
     }
     var row = e.target.closest('[data-switch-org]');
     if(row) switchOrg(row.getAttribute('data-switch-org'));
   });
+  document.getElementById('ws-popover-list-new').addEventListener('click', function(e){
+    var wsGear = e.target.closest('[data-ws-settings]');
+    if(wsGear){
+      e.stopPropagation();
+      document.getElementById('ws-popover-new').classList.remove('open');
+      openWsSettingsModal(wsGear.getAttribute('data-ws-settings'));
+      return;
+    }
+    var row = e.target.closest('[data-switch-ws]');
+    if(row) switchWorkspaceNew(row.getAttribute('data-switch-ws'));
+  });
+  document.getElementById('ws-create-btn-new').addEventListener('click', function(){
+    document.getElementById('ws-popover-new').classList.remove('open');
+    resetCreateWsModal();
+    document.getElementById('create-ws-modal').classList.add('open');
+    document.getElementById('create-ws-name').focus();
+  });
 
   document.getElementById('account-settings-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    showToast('Account settings coming soon.');
+    openOrgSettingsModal(appState.activeOrgId);
   });
   document.getElementById('account-profile-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    showToast('Profile coming soon.');
+    document.getElementById('org-popover').classList.remove('open');
+    showProfileView();
   });
   document.getElementById('account-plans-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    showToast('Plan comparison coming soon.');
+    document.getElementById('org-popover').classList.remove('open');
+    document.getElementById('plans-modal').classList.add('open');
+  });
+  document.getElementById('plan-upgrade-pro-btn').addEventListener('click', function(){
+    showToast('Upgrade requested — our team will reach out to complete it.');
   });
   document.getElementById('account-faqs-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    showToast('FAQs coming soon.');
+    document.getElementById('org-popover').classList.remove('open');
+    showFaqView();
   });
   document.getElementById('account-logout-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    showToast('Logged out (demo only).');
+    document.getElementById('org-popover').classList.remove('open');
+    showLoginView();
   });
 
-  // ---- create organization ----
-  function resetCreateOrgModal(){
-    document.getElementById('create-org-name').value = '';
-    document.getElementById('create-org-confirm').disabled = true;
-    document.getElementById('create-org-form').style.display = '';
-    document.getElementById('create-org-loading').style.display = 'none';
-  }
-  document.getElementById('account-create-org-btn').addEventListener('click', function(){
-    document.getElementById('account-popover').classList.remove('open');
-    resetCreateOrgModal();
-    document.getElementById('create-org-modal').classList.add('open');
-    document.getElementById('create-org-name').focus();
+  document.getElementById('org-settings-close-x-btn').addEventListener('click', closeOrgSettingsModal);
+  document.getElementById('org-settings-modal').addEventListener('click', function(e){
+    if(e.target === this) closeOrgSettingsModal();
   });
-  document.getElementById('create-org-cancel').addEventListener('click', function(){
-    document.getElementById('create-org-modal').classList.remove('open');
+  document.getElementById('plans-close-x-btn').addEventListener('click', function(){
+    document.getElementById('plans-modal').classList.remove('open');
   });
-  document.getElementById('create-org-name').addEventListener('input', function(){
-    document.getElementById('create-org-confirm').disabled = !this.value.trim();
-  });
-  document.getElementById('create-org-confirm').addEventListener('click', function(){
-    var name = document.getElementById('create-org-name').value.trim();
-    if(!name) return;
-    document.getElementById('create-org-form').style.display = 'none';
-    document.getElementById('create-org-loading').style.display = 'flex';
-    setTimeout(function(){
-      var orgId = 'org' + Date.now();
-      var wsId = 'ws' + Date.now();
-      var newOrg = {
-        id: orgId, name: name, color: nextWsColor(), plan:{tier:'Starter', seats:1},
-        members:[{id:'ou'+Date.now(), name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this organization', initials:'MG', isSelf:true}],
-        workspaces:[{
-          id: wsId, name:'My workspace', domain:'', color: nextWsColor(), hasActivity:false,
-          members:[{id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this workspace', initials:'MG', isSelf:true}],
-          invites:[],
-          accounts: emptyAccounts()
-        }]
-      };
-      appState.organizations.push(newOrg);
-      appState.activeOrgId = orgId;
-      appState.activeId = wsId;
-      state = getActiveWorkspace();
-      platformOpenState = {};
-      openAcctDropdownId = null;
-      saveState();
-      document.getElementById('create-org-modal').classList.remove('open');
-      location.hash = 'home';
-      render();
-      showToast('Created ' + name + '.');
-    }, 2200);
+  document.getElementById('plans-modal').addEventListener('click', function(e){
+    if(e.target === this) this.classList.remove('open');
   });
 
-  // ---- organization page (members + billing) ----
+  // ---- organization page (members, roles + billing) ----
   function applyOrgGating(){
-    var manage = canOrg();
+    var manage = can('manageMembers');
     document.getElementById('org-invite-btn').style.display = manage ? 'inline-flex' : 'none';
     document.getElementById('org-no-access-note').style.display = manage ? 'none' : 'block';
-    document.getElementById('org-no-access-role').textContent = viewingAsOrgRole;
+    document.getElementById('org-no-access-role').textContent = viewingAsRole;
   }
 
   function renderOrg(){
     var org = getActiveOrg();
-    var manage = canOrg();
+    var manage = can('manageMembers');
+    var canBilling = can('billing');
     var bubble = document.getElementById('org-bubble');
     bubble.textContent = org.name.charAt(0).toUpperCase();
     bubble.style.background = org.color;
@@ -2195,6 +3046,15 @@
     document.getElementById('org-sub-copy').textContent =
       org.members.length + ' member' + (org.members.length===1?'':'s') + ' · ' +
       org.workspaces.length + ' workspace' + (org.workspaces.length===1?'':'s');
+    document.getElementById('org-created-copy').textContent =
+      org.createdAt ? ('· Created on ' + org.createdAt) : '';
+
+    document.getElementById('org-color-swatches').innerHTML = WS_COLORS.map(function(c){
+      var sel = c === org.color;
+      return '<button class="color-swatch-btn'+(sel?' sel':'')+'" data-org-color="'+c+'" style="background:'+c+';" title="'+c+'">'+
+        (sel ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '')+
+      '</button>';
+    }).join('');
 
     document.getElementById('org-billing-body').innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">'+
@@ -2202,31 +3062,65 @@
           '<div style="font-size:14px;font-weight:600;margin-bottom:2px;">'+esc(org.plan.tier)+' plan</div>'+
           '<div style="font-size:12.5px;color:var(--text-muted);">'+org.members.length+' of '+org.plan.seats+' seats used</div>'+
         '</div>'+
-        '<button class="btn-secondary" id="org-manage-billing-btn"'+(manage?'':' disabled title="Only the Org Owner can manage billing."')+'>Manage billing</button>'+
+        '<button class="btn-secondary" id="org-manage-billing-btn"'+(canBilling?'':' disabled title="Only the Org Owner can manage billing."')+'>Manage billing</button>'+
       '</div>';
     var billingBtn = document.getElementById('org-manage-billing-btn');
-    if(billingBtn) billingBtn.addEventListener('click', function(){ if(manage) showToast('Billing management is coming soon.'); });
+    if(billingBtn) billingBtn.addEventListener('click', function(){ if(canBilling) showToast('Billing management is coming soon.'); });
 
     document.getElementById('org-members-count').textContent = '(' + org.members.length + ')';
     var selfMember = getSelfOrgMember(org);
-    var sortedOrgMembers = org.members.slice().sort(function(a,b){ return (a.role==='Owner'?0:1) - (b.role==='Owner'?0:1); });
+    var sortedOrgMembers = org.members.slice().sort(function(a,b){ return rankOf(a.role) - rankOf(b.role); });
     document.getElementById('org-members-tbody').innerHTML = sortedOrgMembers.map(function(m){
       var isPreviewedSelf = selfMember && m.id === selfMember.id;
-      var actionCell = '';
-      if(isPreviewedSelf){
-        actionCell = '<button class="btn-text" data-org-leave="'+m.id+'">Leave organization</button>';
-      } else if(m.role !== 'Owner' && manage){
-        actionCell =
-          '<button class="btn-text" style="margin-right:14px;" data-org-make-owner="'+m.id+'">Make owner</button>'+
-          '<button class="btn-danger-text" data-org-remove="'+m.id+'">Remove</button>';
+      var roleCell;
+      if(m.role === 'Owner'){
+        roleCell =
+          '<span class="role-badge role-owner">'+
+            '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20l-2-9-5 4-3-7-3 7-5-4z"/></svg>'+
+            'Owner'+
+          '</span>';
+      } else if(!manage){
+        roleCell = '<span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span>';
+      } else {
+        roleCell =
+          '<div class="role-dd">'+
+            '<button class="role-dd-trigger" data-open-menu="'+m.id+'">'+
+              '<span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span>'+
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>'+
+            '</button>'+
+            '<div class="role-menu'+(openMenuId===m.id?' open':'')+'" id="menu-'+m.id+'">'+
+              '<div class="role-menu-label">Change role</div>'+
+              ROLES.filter(function(r){return r!==m.role;}).map(function(r){
+                return '<div class="role-menu-item" data-org-role-change="'+m.id+'" data-new-role="'+r+'">'+
+                  '<span>'+r+'<span class="desc">'+ROLE_DESC[r]+'</span></span>'+
+                '</div>';
+              }).join('')+
+              (viewingAsRole === 'Owner'
+                ? '<div class="role-menu-divider"></div>'+
+                  '<div class="role-menu-item transfer-owner-item" data-org-make-owner="'+m.id+'">'+
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20l-2-9-5 4-3-7-3 7-5-4z"/></svg>'+
+                    '<span>Make organization owner</span>'+
+                  '</div>'
+                : '')+
+              '<div class="role-menu-divider"></div>'+
+              '<div class="role-menu-item danger" data-org-remove="'+m.id+'">Remove from organization</div>'+
+            '</div>'+
+          '</div>';
       }
+      var actionCell = isPreviewedSelf
+        ? '<button class="btn-text" data-org-leave="'+m.id+'">Leave organization</button>'
+        : '';
+      var sharedWs = org.workspaces.filter(function(w){
+        return w.members.some(function(wm){ return wm.email.toLowerCase() === m.email.toLowerCase(); });
+      }).map(function(w){ return w.name; });
       return '<tr>'+
         '<td><div class="member-cell">'+
           '<div class="m-avatar">'+esc(m.initials)+'</div>'+
           '<div><div class="m-name">'+esc(m.name)+(isPreviewedSelf?' <span style="color:var(--text-muted);font-weight:400;font-size:12px;">(you)</span>':'')+'</div>'+
           '<div class="m-email">'+esc(m.email)+'</div></div>'+
         '</div></td>'+
-        '<td><span class="role-badge '+roleBadgeClass(m.role)+'">'+esc(m.role)+'</span></td>'+
+        '<td>'+roleCell+'</td>'+
+        '<td class="muted-cell">'+(sharedWs.length ? esc(sharedWs.join(', ')) : '—')+'</td>'+
         '<td class="muted-cell">'+esc(m.joined)+'</td>'+
         '<td style="text-align:right;white-space:nowrap;">'+actionCell+'</td>'+
       '</tr>';
@@ -2235,22 +3129,37 @@
     applyOrgGating();
   }
 
-  document.getElementById('org-view-as-select').value = viewingAsOrgRole;
-  document.getElementById('org-view-as-select').addEventListener('change', function(){
-    viewingAsOrgRole = this.value;
-    try{ localStorage.setItem('fastrr_view_as_org_role', viewingAsOrgRole); }catch(e){}
-    renderOrg();
-    showToast('Now viewing the organization as ' + viewingAsOrgRole + '.');
-  });
-
   var pendingOrgRemoveId = null;
   var pendingOrgTransferId = null;
 
   document.getElementById('org-members-tbody').addEventListener('click', function(e){
+    var openTrigger = e.target.closest('[data-open-menu]');
+    if(openTrigger){
+      var oid = openTrigger.getAttribute('data-open-menu');
+      openMenuId = (openMenuId === oid) ? null : oid;
+      renderOrg();
+      return;
+    }
+    var orgRoleChange = e.target.closest('[data-org-role-change]');
+    if(orgRoleChange){
+      var rmid = orgRoleChange.getAttribute('data-org-role-change');
+      var newRole = orgRoleChange.getAttribute('data-new-role');
+      var member = getActiveOrg().members.find(function(m){return m.id===rmid;});
+      if(member){
+        member.role = newRole;
+        openMenuId = null;
+        saveState();
+        render();
+        showToast(member.name + '’s role changed to ' + newRole + '.');
+      }
+      return;
+    }
     var removeBtn = e.target.closest('[data-org-remove]');
     if(removeBtn){
+      openMenuId = null;
       pendingOrgRemoveId = removeBtn.getAttribute('data-org-remove');
       var m = getActiveOrg().members.find(function(x){return x.id===pendingOrgRemoveId;});
+      renderOrg();
       document.getElementById('org-remove-copy').textContent =
         'Remove ' + (m?m.name:'this member') + ' from the organization? This also removes them from every workspace they have access to. This can\'t be undone.';
       document.getElementById('org-remove-modal').classList.add('open');
@@ -2258,11 +3167,13 @@
     }
     var ownerBtn = e.target.closest('[data-org-make-owner]');
     if(ownerBtn){
+      openMenuId = null;
       pendingOrgTransferId = ownerBtn.getAttribute('data-org-make-owner');
       var newOwner = getActiveOrg().members.find(function(x){return x.id===pendingOrgTransferId;});
       if(!newOwner) return;
+      renderOrg();
       document.getElementById('org-transfer-copy').textContent =
-        'Make ' + newOwner.name + ' the Owner of ' + getActiveOrg().name + '? You\'ll drop to Member.';
+        'Make ' + newOwner.name + ' the Owner of ' + getActiveOrg().name + '? You\'ll drop to Admin.';
       document.getElementById('org-transfer-modal').classList.add('open');
       return;
     }
@@ -2334,7 +3245,7 @@
     var oldOwner = org.members.find(function(m){return m.role==='Owner';});
     var newOwner = org.members.find(function(m){return m.id===pendingOrgTransferId;});
     if(!newOwner) return;
-    if(oldOwner) oldOwner.role = 'Member';
+    if(oldOwner) oldOwner.role = 'Admin';
     newOwner.role = 'Owner';
     saveState();
     render();
@@ -2344,14 +3255,27 @@
   });
 
   // ---- add organization member ----
+  var selectedOrgInviteRole = 'Admin';
   document.getElementById('org-invite-btn').addEventListener('click', function(){
     document.getElementById('org-invite-email').value = '';
     document.getElementById('org-invite-email-field').classList.remove('invalid');
+    selectedOrgInviteRole = 'Admin';
+    document.querySelectorAll('#org-invite-role-pick .role-pick-opt').forEach(function(opt){
+      opt.classList.toggle('sel', opt.getAttribute('data-role')==='Admin');
+    });
     document.getElementById('org-invite-modal').classList.add('open');
     document.getElementById('org-invite-email').focus();
   });
   document.getElementById('org-invite-cancel').addEventListener('click', function(){
     document.getElementById('org-invite-modal').classList.remove('open');
+  });
+  document.getElementById('org-invite-role-pick').addEventListener('click', function(e){
+    var opt = e.target.closest('.role-pick-opt');
+    if(!opt) return;
+    selectedOrgInviteRole = opt.getAttribute('data-role');
+    document.querySelectorAll('#org-invite-role-pick .role-pick-opt').forEach(function(o){
+      o.classList.toggle('sel', o===opt);
+    });
   });
   document.getElementById('org-invite-send').addEventListener('click', function(){
     var input = document.getElementById('org-invite-email');
@@ -2369,72 +3293,15 @@
     }
     field.classList.remove('invalid');
     var name = nameFromEmail(val);
-    org.members.push({id:'ou'+Date.now(), name:name, email:val, role:'Member', joined:'Just now', initials:initialsFromName(name)});
+    org.members.push({id:'ou'+Date.now(), name:name, email:val, role:selectedOrgInviteRole, joined:nowTimestamp(), initials:initialsFromName(name)});
     saveState();
     render();
     document.getElementById('org-invite-modal').classList.remove('open');
-    showToast(name + ' added to ' + org.name + '.');
+    showToast(name + ' added to ' + org.name + ' as ' + selectedOrgInviteRole + '.');
   });
   document.getElementById('org-invite-email').addEventListener('input', function(){
     document.getElementById('org-invite-email-field').classList.remove('invalid');
     document.getElementById('org-invite-email-field').querySelector('.err').textContent = 'Enter a valid email address.';
-  });
-
-  // ---- workspace switcher ----
-  function renderWsSwitcher(){
-    var ws = getActiveWorkspace();
-    document.getElementById('ws-switch-name').textContent = ws.name;
-    var bubble = document.getElementById('ws-switch-bubble');
-    bubble.textContent = ws.name.charAt(0).toUpperCase();
-    bubble.style.background = ws.color;
-
-    document.getElementById('ws-popover-list').innerHTML = getActiveOrg().workspaces.map(function(w){
-      var active = w.id === appState.activeId;
-      return '<div class="ws-pop-row'+(active?' active':'')+'" data-switch-ws="'+w.id+'">'+
-        '<div class="ws-pop-bubble" style="background:'+w.color+'">'+esc(w.name.charAt(0).toUpperCase())+'</div>'+
-        '<div class="ws-pop-info"><div class="ws-pop-name">'+esc(w.name)+'</div><div class="ws-pop-domain">'+esc(w.domain||'')+'</div></div>'+
-        (active
-          ? '<svg class="ws-pop-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'+
-            '<button class="ws-pop-gear" data-ws-settings="'+w.id+'" title="Workspace settings"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>'
-          : '') +
-        '</div>';
-    }).join('');
-  }
-
-  function switchWorkspace(id){
-    document.getElementById('ws-popover').classList.remove('open');
-    if(id === appState.activeId) return;
-    appState.activeId = id;
-    state = getActiveWorkspace();
-    openMenuId = null;
-    platformOpenState = {};
-    openAcctDropdownId = null;
-    saveState();
-    render();
-    showToast('Switched to ' + state.name + '.');
-  }
-
-  document.getElementById('ws-switch-btn').addEventListener('click', function(e){
-    e.stopPropagation();
-    document.getElementById('ws-popover').classList.toggle('open');
-  });
-  document.addEventListener('click', function(e){
-    var pop = document.getElementById('ws-popover');
-    var btn = document.getElementById('ws-switch-btn');
-    if(pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)){
-      pop.classList.remove('open');
-    }
-  });
-  document.getElementById('ws-popover-list').addEventListener('click', function(e){
-    var gear = e.target.closest('[data-ws-settings]');
-    if(gear){
-      e.stopPropagation();
-      openWsSettingsModal(gear.getAttribute('data-ws-settings'));
-      document.getElementById('ws-popover').classList.remove('open');
-      return;
-    }
-    var row = e.target.closest('[data-switch-ws]');
-    if(row) switchWorkspace(row.getAttribute('data-switch-ws'));
   });
 
   // ---- create workspace ----
@@ -2445,12 +3312,6 @@
     document.getElementById('create-ws-form').style.display = '';
     document.getElementById('create-ws-loading').style.display = 'none';
   }
-  document.getElementById('ws-create-btn').addEventListener('click', function(){
-    document.getElementById('ws-popover').classList.remove('open');
-    resetCreateWsModal();
-    document.getElementById('create-ws-modal').classList.add('open');
-    document.getElementById('create-ws-name').focus();
-  });
   document.getElementById('create-ws-cancel').addEventListener('click', function(){
     document.getElementById('create-ws-modal').classList.remove('open');
   });
@@ -2467,7 +3328,7 @@
       var id = 'ws' + Date.now();
       var newWs = {
         id: id, name: name, domain: domain, color: nextWsColor(), hasActivity:false,
-        members:[{id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', role:'Owner', joined:'You created this workspace', initials:'MG', isSelf:true}],
+        members:[{id:'u1', name:'Manav Garg', email:'manav@shiprocket.com', joined:'You created this workspace', initials:'MG', isSelf:true}],
         invites:[],
         accounts:{meta:[], metaPixel:[], fbPage:[], igPage:[], google:[], googleMerchant:[], googleTagManager:[], shopify:[]}
       };
@@ -2613,16 +3474,12 @@
     document.getElementById('content-home').style.display = view === 'home' ? '' : 'none';
     document.getElementById('content-members').style.display = view === 'members' ? '' : 'none';
     document.getElementById('content-accounts').style.display = view === 'accounts' ? '' : 'none';
-    document.getElementById('content-org').style.display = view === 'org' ? '' : 'none';
     document.getElementById('nav-home').classList.toggle('active', view === 'home');
-    document.getElementById('nav-members').classList.toggle('active', view === 'members');
     document.getElementById('nav-accounts').classList.toggle('active', view === 'accounts');
     document.getElementById('breadcrumb-label').textContent =
-      view === 'home' ? 'Home' : view === 'accounts' ? 'Connected Accounts' : view === 'org' ? 'Members & Billing' : 'Members & Roles';
-    if(view === 'org') renderOrg();
+      view === 'home' ? 'Home' : view === 'accounts' ? 'Workspace management' : 'Members';
   }
   document.getElementById('nav-home').addEventListener('click', function(){ location.hash = 'home'; });
-  document.getElementById('nav-members').addEventListener('click', function(){ location.hash = 'members-roles'; });
   document.getElementById('nav-accounts').addEventListener('click', function(){ location.hash = 'accounts'; });
 
   document.getElementById('accounts-list').addEventListener('click', function(e){
@@ -2658,13 +3515,12 @@
     }
     var reconnect = e.target.closest('[data-reconnect]');
     if(reconnect){
-      showToast('Reconnected ' + reconnect.getAttribute('data-reconnect') + '.');
+      openPlatformConnectModal(reconnect.getAttribute('data-reconnect'), 'reconnect');
       return;
     }
     var connectPlat = e.target.closest('[data-connect-plat]');
     if(connectPlat){
-      platformOpenState[connectPlat.getAttribute('data-connect-plat')] = true;
-      renderAccounts();
+      openPlatformConnectModal(connectPlat.getAttribute('data-connect-plat'), 'connect');
       return;
     }
     var toggle = e.target.closest('[data-toggle-plat]');
@@ -2733,7 +3589,7 @@
     bubble.textContent = state.name.charAt(0).toUpperCase();
     bubble.style.background = state.color;
     document.getElementById('invite-heading').textContent = state.name;
-    document.getElementById('invite-subtext').textContent = (inviter?inviter.name:'Someone') + ' invited you to join as ' + invite.role + '.';
+    document.getElementById('invite-subtext').textContent = (inviter?inviter.name:'Someone') + ' invited you to join the organization as ' + invite.role + '.';
     document.getElementById('invite-role-icon').innerHTML = ROLE_ICONS[invite.role] || '';
     document.getElementById('invite-role-badge').className = 'role-badge ' + roleBadgeClass(invite.role);
     document.getElementById('invite-role-badge').textContent = invite.role;
@@ -2746,18 +3602,190 @@
   function showWorkspaceView(){
     document.getElementById('workspace-view').style.display = '';
     document.getElementById('accept-invite-view').classList.remove('show');
+    document.getElementById('login-screen').classList.remove('show');
   }
   function showAcceptInviteView(){
     document.getElementById('workspace-view').style.display = 'none';
     document.getElementById('accept-invite-view').classList.add('show');
+    document.getElementById('login-screen').classList.remove('show');
     renderAcceptInvite();
   }
+  function showFaqView(){
+    document.getElementById('faq-modal').classList.add('open');
+  }
+  function closeFaqModal(){
+    document.getElementById('faq-modal').classList.remove('open');
+  }
+  document.getElementById('faq-close-x-btn').addEventListener('click', closeFaqModal);
+  document.getElementById('faq-modal').addEventListener('click', function(e){
+    if(e.target === this) closeFaqModal();
+  });
+  document.getElementById('faq-contact-btn').addEventListener('click', function(){
+    showToast('Our team will be in touch shortly.');
+  });
+  document.querySelectorAll('[data-faq-group]').forEach(function(group){
+    group.addEventListener('click', function(e){
+      var head = e.target.closest('.faq-item-head');
+      if(!head) return;
+      head.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ---- profile screen ----
+  var AVATAR_COLORS = ['grad','#a855f7','#ec4899','#3b82f6','#22c55e','#f59e0b','#ef4444','#14b8a6','#8b5cf6','#f97316','#06b6d4','#64748b'];
+  function applyProfileAvatarColor(){
+    var color = appState.profileAvatarColor;
+    document.getElementById('profile-avatar').style.background = (color && color !== 'grad') ? color : 'var(--grad)';
+  }
+  function renderAvatarSwatches(){
+    var current = appState.profileAvatarColor || 'grad';
+    document.getElementById('profile-avatar-swatches').innerHTML = AVATAR_COLORS.map(function(c){
+      var bg = c === 'grad' ? 'var(--grad)' : c;
+      return '<button class="profile-avatar-swatch'+(c===current?' selected':'')+'" data-avatar-color="'+c+'" style="background:'+bg+';" title="'+(c==='grad'?'Default':'')+'"></button>';
+    }).join('');
+  }
+  function renderProfile(){
+    var homeOrg = appState.organizations[0];
+    var self = getSelfOrgMember(homeOrg) || homeOrg.members[0];
+    document.getElementById('profile-avatar').textContent = self.initials;
+    applyProfileAvatarColor();
+    document.getElementById('profile-name').textContent = self.name;
+    document.getElementById('profile-email-sub').textContent = self.email;
+    document.getElementById('profile-info-name').textContent = self.name;
+    document.getElementById('profile-info-email').textContent = self.email;
+    document.getElementById('profile-access-list').innerHTML = appState.organizations.map(function(org){
+      var member = getSelfOrgMember(org);
+      if(!member) return '';
+      var wsCount = org.workspaces.filter(function(w){
+        return w.members.some(function(m){ return m.isSelf; });
+      }).length;
+      return (
+        '<tr>'+
+          '<td>'+esc(org.name)+'</td>'+
+          '<td><span class="profile-role-badge">'+esc(member.role)+'</span></td>'+
+          '<td>'+wsCount+'</td>'+
+        '</tr>'
+      );
+    }).join('');
+  }
+  function showProfileView(){
+    renderProfile();
+    document.getElementById('profile-modal').classList.add('open');
+  }
+  function closeProfileModal(){
+    document.getElementById('profile-modal').classList.remove('open');
+  }
+  document.getElementById('profile-close-x-btn').addEventListener('click', closeProfileModal);
+  document.getElementById('profile-modal').addEventListener('click', function(e){
+    if(e.target === this) closeProfileModal();
+  });
+  document.getElementById('profile-avatar-edit-btn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var picker = document.getElementById('profile-avatar-picker');
+    if(picker.style.display === 'none'){
+      renderAvatarSwatches();
+      picker.style.display = '';
+    } else {
+      picker.style.display = 'none';
+    }
+  });
+  document.getElementById('profile-avatar-swatches').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-avatar-color]');
+    if(!btn) return;
+    appState.profileAvatarColor = btn.getAttribute('data-avatar-color');
+    saveState();
+    applyProfileAvatarColor();
+    renderAvatarSwatches();
+    document.getElementById('profile-avatar-picker').style.display = 'none';
+  });
+  document.addEventListener('click', function(e){
+    var picker = document.getElementById('profile-avatar-picker');
+    if(picker.style.display !== 'none' && !picker.contains(e.target) && e.target.closest('#profile-avatar-edit-btn') === null){
+      picker.style.display = 'none';
+    }
+  });
+
+  // ---- login screen (shown after logging out) ----
+  var _loginPhone = '';
+  var loginOtpBoxes = document.querySelectorAll('.login-otp-box');
+  function loginShowStep(s){
+    document.querySelectorAll('.login-step').forEach(function(el){ el.classList.remove('active'); });
+    document.getElementById('login-step-' + s).classList.add('active');
+  }
+  function showLoginView(){
+    document.getElementById('workspace-view').style.display = 'none';
+    document.getElementById('accept-invite-view').classList.remove('show');
+    document.getElementById('faq-modal').classList.remove('open');
+    document.getElementById('profile-modal').classList.remove('open');
+    document.getElementById('org-settings-modal').classList.remove('open');
+    document.getElementById('plans-modal').classList.remove('open');
+    document.getElementById('login-screen').classList.add('show');
+    loginShowStep('phone');
+    document.getElementById('login-phone-inp').value = '';
+    document.getElementById('login-phone-btn').disabled = true;
+    loginOtpBoxes.forEach(function(b){ b.value=''; b.classList.remove('filled'); });
+    setTimeout(function(){ document.getElementById('login-phone-inp').focus(); }, 50);
+  }
+  function loginSubmitPhone(){
+    var val = document.getElementById('login-phone-inp').value.replace(/[^0-9]/g, '');
+    if(val.length < 10) return;
+    _loginPhone = val;
+    var display = '+91 ' + val.slice(0,5) + ' ' + val.slice(5);
+    document.getElementById('login-otp-sub').textContent = 'Sent to ' + display;
+    loginOtpBoxes.forEach(function(b){ b.value=''; b.classList.remove('filled'); });
+    document.getElementById('login-otp-btn').disabled = true;
+    loginShowStep('otp');
+    setTimeout(function(){ loginOtpBoxes[0].focus(); }, 140);
+  }
+  function loginSubmitOTP(){
+    var otp = Array.from(loginOtpBoxes).map(function(b){ return b.value; }).join('');
+    if(otp.length < 6) return;
+    var btn = document.getElementById('login-otp-btn');
+    btn.textContent = 'Verifying…';
+    btn.disabled = true;
+    setTimeout(function(){
+      location.reload();
+    }, 1200);
+  }
+  document.getElementById('login-phone-inp').addEventListener('input', function(){
+    this.value = this.value.replace(/[^0-9]/g, '');
+    document.getElementById('login-phone-btn').disabled = this.value.length < 10;
+  });
+  document.getElementById('login-phone-inp').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !document.getElementById('login-phone-btn').disabled) loginSubmitPhone();
+  });
+  document.getElementById('login-phone-btn').addEventListener('click', loginSubmitPhone);
+  document.getElementById('login-back-btn').addEventListener('click', function(){
+    loginShowStep('phone');
+    setTimeout(function(){ document.getElementById('login-phone-inp').focus(); }, 50);
+  });
+  document.getElementById('login-otp-btn').addEventListener('click', loginSubmitOTP);
+  loginOtpBoxes.forEach(function(box, i){
+    box.addEventListener('input', function(){
+      box.value = box.value.replace(/[^0-9]/g, '');
+      if(box.value){ box.classList.add('filled'); if(loginOtpBoxes[i+1]) loginOtpBoxes[i+1].focus(); }
+      else box.classList.remove('filled');
+      var all = Array.from(loginOtpBoxes).map(function(b){ return b.value; }).join('');
+      document.getElementById('login-otp-btn').disabled = all.length < 6;
+    });
+    box.addEventListener('keydown', function(e){
+      if(e.key === 'Backspace' && !box.value && loginOtpBoxes[i-1]) loginOtpBoxes[i-1].focus();
+      if(e.key === 'Enter') loginSubmitOTP();
+    });
+    box.addEventListener('paste', function(e){
+      var text = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+      e.preventDefault();
+      text.split('').forEach(function(ch, j){ if(loginOtpBoxes[j]){ loginOtpBoxes[j].value = ch; loginOtpBoxes[j].classList.add('filled'); } });
+      document.getElementById('login-otp-btn').disabled = text.length < 6;
+      if(text.length >= 6) loginOtpBoxes[5].focus();
+    });
+  });
   function routeFromHash(){
     if(location.hash === '#accept-invite'){
       showAcceptInviteView();
     } else {
       showWorkspaceView();
-      showContent(location.hash === '#home' ? 'home' : location.hash === '#accounts' ? 'accounts' : location.hash === '#organization' ? 'org' : 'members');
+      showContent(location.hash === '#accounts' ? 'accounts' : location.hash === '#members-roles' ? 'members' : 'home');
     }
   }
   window.addEventListener('hashchange', routeFromHash);
@@ -2775,14 +3803,13 @@
       id:'u'+Date.now(),
       name:name,
       email:invite.email,
-      role:invite.role,
       joined:'Just now',
       initials:initials
     });
     state.invites = state.invites.filter(function(i){return i.id!==id;});
     var org = getActiveOrg();
     if(!org.members.some(function(m){return m.email.toLowerCase()===invite.email.toLowerCase();})){
-      org.members.push({id:'ou'+Date.now(), name:name, email:invite.email, role:'Member', joined:'Just now', initials:initials});
+      org.members.push({id:'ou'+Date.now(), name:name, email:invite.email, role:invite.role, joined:nowTimestamp(), initials:initials});
     }
     saveState();
     document.getElementById('invite-accepted-copy').textContent = 'Joined ' + state.name + ' as ' + invite.role + '. Taking you to the workspace…';
